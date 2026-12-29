@@ -2,7 +2,102 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-enum ChatProvider { openai, anthropic, google, mistral, local }
+/// Le nom de chaque valeur sert à enregistrer les réglages: ne pas le changer.
+enum ChatProvider {
+  openai(
+    label: 'OpenAI',
+    model: 'gpt-6-luna',
+    endpoint: 'https://api.openai.com/v1/chat/completions',
+    keyUrl: 'https://platform.openai.com/api-keys',
+  ),
+  anthropic(
+    label: 'Anthropic',
+    model: 'claude-opus-5-6',
+    endpoint: 'https://api.anthropic.com/v1/messages',
+    keyUrl: 'https://platform.claude.com/settings/keys',
+  ),
+  google(
+    label: 'Google',
+    model: 'gemini-3.8-flash',
+    endpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
+    keyUrl: 'https://aistudio.google.com/apikey',
+  ),
+  mistral(
+    label: 'Mistral',
+    model: 'mistral-large-latest',
+    endpoint: 'https://api.mistral.ai/v1/chat/completions',
+    keyUrl: 'https://console.mistral.ai/api-keys',
+  ),
+  grok(
+    label: 'Grok (xAI)',
+    model: 'grok-4.7',
+    endpoint: 'https://api.grok.com/v1/responses',
+    keyUrl: 'https://console.x.ai',
+  ),
+  deepseek(
+    label: 'DeepSeek',
+    model: 'deepseek-flash',
+    endpoint: 'https://api.deepseek.com/chat/completions',
+    keyUrl: 'https://platform.deepseek.com/api_keys',
+  ),
+  perplexity(
+    label: 'Perplexity',
+    model: 'fast',
+    endpoint: 'https://api.perplexity.ai/v1/agent',
+    keyUrl: 'https://console.perplexity.ai',
+  ),
+  openrouter(
+    label: 'OpenRouter (tous modèles)',
+    model: 'openrouter/auto',
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+    keyUrl: 'https://openrouter.ai/settings/keys',
+  ),
+  groq(
+    label: 'Groq (modèles ouverts)',
+    model: 'openai/gpt-oss-120b',
+    endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+    keyUrl: 'https://console.groq.com/keys',
+  ),
+  cohere(
+    label: 'Cohere',
+    model: 'command-a-plus-05-2026',
+    endpoint: 'https://api.cohere.ai/compatibility/v1/chat/completions',
+    keyUrl: 'https://dashboard.cohere.com/api-keys',
+  ),
+  kimi(
+    label: 'Kimi (Moonshot)',
+    model: 'kimi-k3.2-flash',
+    endpoint: 'https://api.moonshot.ai/v1/chat/completions',
+    keyUrl: 'https://platform.kimi.ai/console/api-keys',
+  ),
+  zai(
+    label: 'GLM (Z.ai)',
+    model: 'glm-5.4',
+    endpoint: 'https://api.z.ai/api/paas/v4/chat/completions',
+    keyUrl: 'https://z.ai/manage-apikey/apikey-list',
+  ),
+
+  /// Tout service au format « chat completions » d'OpenAI, même sans clé
+  /// (Ollama ou LM Studio sur le même appareil).
+  custom(label: 'Autre (compatible OpenAI)'),
+  local(label: 'Local (hors ligne)');
+
+  const ChatProvider({
+    required this.label,
+    this.model = '',
+    this.endpoint = '',
+    this.keyUrl = '',
+  });
+
+  final String label;
+
+  /// Modèle et adresse par défaut.
+  final String model;
+  final String endpoint;
+
+  /// Page où créer une clé API.
+  final String keyUrl;
+}
 
 class ChatProviderConfig {
   const ChatProviderConfig({
@@ -40,29 +135,14 @@ class ChatbotService {
       'Réponds en français, clair et simple, en quelques phrases.';
   static const _timeout = Duration(seconds: 90);
 
-  String providerName(ChatProvider p) => switch (p) {
-    ChatProvider.openai => 'OpenAI',
-    ChatProvider.anthropic => 'Anthropic',
-    ChatProvider.google => 'Google',
-    ChatProvider.mistral => 'Mistral',
-    ChatProvider.local => 'Local (hors ligne)',
-  };
-
-  String defaultModel(ChatProvider p) => switch (p) {
-    ChatProvider.openai => 'gpt-6-luna',
-    ChatProvider.anthropic => 'claude-opus-5-6',
-    ChatProvider.google => 'gemini-3.8-flash',
-    ChatProvider.mistral => 'mistral-large-latest',
-    ChatProvider.local => 'kemet-local',
-  };
-
-  String defaultEndpoint(ChatProvider p) => switch (p) {
-    ChatProvider.openai => 'https://api.openai.com/v1/chat/completions',
-    ChatProvider.anthropic => 'https://api.anthropic.com/v1/messages',
-    ChatProvider.google =>
-      'https://generativelanguage.googleapis.com/v1beta/models',
-    ChatProvider.mistral => 'https://api.mistral.ai/v1/chat/completions',
-    ChatProvider.local => '',
+  /// Réglages prêts à l'emploi de Perplexity, acceptés à la place d'un modèle.
+  static const _perplexityEfforts = {
+    'fast',
+    'low',
+    'medium',
+    'high',
+    'xhigh',
+    'ultra',
   };
 
   /// Lève une [ChatbotException] si le fournisseur ne peut pas répondre.
@@ -79,21 +159,34 @@ class ChatbotService {
     }
 
     final apiKey = config.apiKey.trim();
-    if (apiKey.isEmpty) {
+    if (apiKey.isEmpty && provider != ChatProvider.custom) {
       throw ChatbotException(
-        'Aucune clé API pour ${providerName(provider)}. Ajoute-la dans les '
+        'Aucune clé API pour ${provider.label}. Ajoute-la dans les '
         'réglages, ou choisis « Local (hors ligne) ».',
       );
     }
-    final model = config.model.isEmpty ? defaultModel(provider) : config.model;
+    final model = config.model.isEmpty ? provider.model : config.model;
     final endpoint = config.endpoint.isEmpty
-        ? defaultEndpoint(provider)
+        ? provider.endpoint
         : config.endpoint;
+
+    if (model.isEmpty || endpoint.isEmpty) {
+      throw const ChatbotException(
+        'Indique le modèle et l’adresse (endpoint) dans les réglages.',
+      );
+    }
 
     final turns = [...history, ChatTurn(text: input, isUser: true)];
     final answer = await switch (provider) {
       ChatProvider.anthropic => _callAnthropic(turns, apiKey, model, endpoint),
       ChatProvider.google => _callGoogle(turns, apiKey, model, endpoint),
+      ChatProvider.grok || ChatProvider.perplexity => _callResponses(
+        provider,
+        turns,
+        apiKey,
+        model,
+        endpoint,
+      ),
       _ => _callChatCompletions(turns, apiKey, model, endpoint),
     };
     if (answer.trim().isEmpty) {
@@ -109,7 +202,7 @@ class ChatbotService {
       {'role': turn.isUser ? 'user' : 'assistant', 'content': turn.text},
   ];
 
-  /// Format commun à OpenAI et Mistral.
+  /// Format « chat completions », repris par la plupart des fournisseurs.
   Future<String> _callChatCompletions(
     List<ChatTurn> turns,
     String apiKey,
@@ -118,7 +211,7 @@ class ChatbotService {
   ) async {
     final json = await _postJson(
       url: endpoint,
-      headers: {'Authorization': 'Bearer $apiKey'},
+      headers: {if (apiKey.isNotEmpty) 'Authorization': 'Bearer $apiKey'},
       payload: {
         'model': model,
         'messages': [
@@ -135,6 +228,44 @@ class ChatbotService {
     return '';
   }
 
+  /// Format « Responses », que Grok et Perplexity recommandent désormais.
+  Future<String> _callResponses(
+    ChatProvider provider,
+    List<ChatTurn> turns,
+    String apiKey,
+    String model,
+    String endpoint,
+  ) async {
+    final isGrok = provider == ChatProvider.grok;
+    final json = await _postJson(
+      url: endpoint,
+      headers: {'Authorization': 'Bearer $apiKey'},
+      payload: {
+        if (!isGrok && _perplexityEfforts.contains(model))
+          'effort': model
+        else
+          'model': model,
+        if (isGrok)
+          // Sinon la conversation est gardée 30 jours par le service.
+          'store': false
+        else
+          'instructions': _systemPrompt,
+        'input': [
+          if (isGrok) {'role': 'system', 'content': _systemPrompt},
+          for (final message in _messages(turns))
+            {'type': 'message', ...message},
+        ],
+      },
+    );
+    final output = json['output'];
+    if (output is! List) return '';
+    return output
+        .whereType<Map<dynamic, dynamic>>()
+        .where((item) => item['type'] == 'message')
+        .map((m) => _joinTexts(m['content'], (b) => b['type'] == 'output_text'))
+        .join('\n');
+  }
+
   Future<String> _callAnthropic(
     List<ChatTurn> turns,
     String apiKey,
@@ -142,7 +273,7 @@ class ChatbotService {
     String endpoint,
   ) async {
     // Options propres au modèle par défaut: d'autres modèles les refusent.
-    final isDefault = model == defaultModel(ChatProvider.anthropic);
+    final isDefault = model == ChatProvider.anthropic.model;
     final json = await _postJson(
       url: endpoint,
       headers: {
@@ -285,6 +416,14 @@ class ChatbotService {
   }
 
   ChatbotException _errorFor(int status, String body) {
+    // Grok et Google répondent 400, et non 401, à une clé incorrecte.
+    if (status == 400 &&
+        RegExp(
+          'incorrect api key|api key not valid',
+          caseSensitive: false,
+        ).hasMatch(body)) {
+      status = 401;
+    }
     final reason = switch (status) {
       401 || 403 => 'Clé API refusée. Vérifie-la dans les réglages.',
       404 => 'Modèle ou adresse introuvable. Vérifie les réglages.',
@@ -303,6 +442,7 @@ class ChatbotService {
     try {
       final text = switch (jsonDecode(body)) {
         {'error': {'message': final String m}} => m,
+        {'error': final String m} => m,
         {'message': final String m} => m,
         _ => '',
       };

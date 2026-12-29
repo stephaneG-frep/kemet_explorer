@@ -151,7 +151,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Chatbot • ${service.providerName(provider)}'),
+        title: Text('Chatbot • ${provider.label}'),
         actions: [
           IconButton(
             onPressed: sending || messages.length < 2 ? null : _newConversation,

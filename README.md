@@ -8,7 +8,7 @@ Application Flutter, en français, pour découvrir l’Égypte antique.
 - **Monuments, découvertes, rites funéraires** et frises chronologiques
 - **Écritures et cartouches** : signes, noms royaux et translittération
 - **Quiz** avec meilleur score
-- **Chatbot** : réponses simples hors ligne, ou réponses d’OpenAI, Anthropic, Google ou Mistral avec votre propre clé API
+- **Chatbot** : réponses simples hors ligne, ou réponses d’une IA en ligne avec votre propre clé API (OpenAI, Anthropic, Google, Mistral, Grok, DeepSeek, Perplexity, OpenRouter, Groq, Cohere, Kimi, GLM, ou tout service compatible OpenAI)
 
 ## Lancer l’application
 
