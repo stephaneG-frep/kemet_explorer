@@ -14,8 +14,7 @@ class KemetExplorerApp extends StatefulWidget {
   State<KemetExplorerApp> createState() => _KemetExplorerAppState();
 }
 
-class _KemetExplorerAppState extends State<KemetExplorerApp>
-    with WidgetsBindingObserver {
+class _KemetExplorerAppState extends State<KemetExplorerApp> {
   final storage = LocalStorageService();
   bool introVideoDone = false;
 
@@ -23,29 +22,6 @@ class _KemetExplorerAppState extends State<KemetExplorerApp>
     if (kIsWeb) return false;
     return defaultTargetPlatform == TargetPlatform.android ||
         defaultTargetPlatform == TargetPlatform.iOS;
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (!shouldPlayLaunchVideo) return;
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.detached) {
-      if (!mounted) return;
-      setState(() => introVideoDone = false);
-    }
   }
 
   @override
