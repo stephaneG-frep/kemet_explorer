@@ -594,34 +594,34 @@ const pharaohTimelineData = [
     description: 'Premier souverain de la Ire dynastie après l’unification.',
   ),
   TimelineEvent(
-    date: 'c. 3000-2950 av. J.-C.',
+    date: 'entre c. 3000 et 2890 av. J.-C.',
     title: 'Djer',
     description:
         'Roi des premières dynasties, consolidation de l’État thinite.',
   ),
   TimelineEvent(
-    date: 'c. 2950-2900 av. J.-C.',
+    date: 'entre c. 3000 et 2890 av. J.-C.',
     title: 'Djet',
     description:
         'Souverain de la Ire dynastie, continuité des institutions royales.',
   ),
   TimelineEvent(
-    date: 'c. 2900-2850 av. J.-C.',
+    date: 'entre c. 3000 et 2890 av. J.-C.',
     title: 'Den',
     description:
         'Roi marquant des débuts dynastiques, affirmation du pouvoir pharaonique.',
-  ),
-  TimelineEvent(
-    date: 'c. 2686-2613 av. J.-C.',
-    title: 'Snéfrou',
-    description:
-        'Père de Khéops, grand bâtisseur (pyramides de Meïdoum et Dahchour).',
   ),
   TimelineEvent(
     date: 'c. 2667-2648 av. J.-C.',
     title: 'Djéser',
     description:
         'Pharaon de la IIIe dynastie, lié à la pyramide à degrés de Saqqarah.',
+  ),
+  TimelineEvent(
+    date: 'c. 2613-2589 av. J.-C.',
+    title: 'Snéfrou',
+    description:
+        'Père de Khéops, grand bâtisseur (pyramides de Meïdoum et Dahchour).',
   ),
   TimelineEvent(
     date: 'c. 2589-2566 av. J.-C.',
@@ -646,15 +646,15 @@ const pharaohTimelineData = [
     description: 'Constructeur de la troisième grande pyramide de Gizeh.',
   ),
   TimelineEvent(
-    date: 'c. 2494-2345 av. J.-C.',
-    title: 'Pépi II',
-    description: 'Très long règne à la fin de l’Ancien Empire.',
-  ),
-  TimelineEvent(
     date: 'c. 2332-2283 av. J.-C.',
     title: 'Pépi Ier',
     description:
         'Règne important de la VIe dynastie, expansion des échanges au sud.',
+  ),
+  TimelineEvent(
+    date: 'c. 2278-2184 av. J.-C.',
+    title: 'Pépi II',
+    description: 'Très long règne à la fin de l’Ancien Empire.',
   ),
   TimelineEvent(
     date: 'c. 2055-2004 av. J.-C.',
@@ -804,7 +804,7 @@ const pharaohTimelineData = [
     description: 'Roi de Napata qui impose son autorité sur l’Égypte.',
   ),
   TimelineEvent(
-    date: 'c. 743-712 av. J.-C.',
+    date: 'c. 700-650 av. J.-C.',
     title: 'Chépénoupet II (Divine adoratrice)',
     description:
         'Grande figure religieuse thébaine liée aux équilibres politiques de la XXVe dynastie.',
