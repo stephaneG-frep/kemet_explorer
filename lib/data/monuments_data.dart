@@ -178,7 +178,6 @@ const monumentsData = [
         'Temple double unique dédié à Sobek et Horus l’Ancien, remarquable par son plan symétrique.',
     imagePath: 'assets/images/temple_kom_ombo.webp',
     highlights: [
-      'Photo à venir.',
       'Double sanctuaire et double axe rituel.',
       'Reliefs connus pour leurs scènes médicales.',
     ],
@@ -193,7 +192,6 @@ const monumentsData = [
         'Complexe de Ramsès III connu pour ses murs massifs et ses reliefs historiques détaillés.',
     imagePath: 'assets/images/medinet_habou.jpeg',
     highlights: [
-      'Photo à venir.',
       'Reliefs des conflits contre les Peuples de la mer.',
       'Source majeure pour la fin du Nouvel Empire.',
     ],
@@ -209,7 +207,6 @@ const monumentsData = [
         'Temple funéraire de Ramsès II, célèbre pour ses colosses et son rôle mémoriel royal.',
     imagePath: 'assets/images/ramesseum.jpeg',
     highlights: [
-      'Photo à venir.',
       'Monument clé de la propagande ramesside.',
       'Vestiges de colosses gigantesques.',
     ],
@@ -217,18 +214,17 @@ const monumentsData = [
   ),
   Monument(
     id: 'abydos_temple',
-    name: 'Temple d’Abydos (Séthi Ier)',
+    name: 'Temple de Séthi Ier à Abydos',
     location: 'Abydos',
     category: 'Temple',
     importance:
         'Sanctuaire majeur du culte d’Osiris et célèbre pour la liste royale d’Abydos.',
     imagePath: 'assets/images/temple_abydos.webp',
     highlights: [
-      'Photo à venir.',
       'Liste d’Abydos essentielle pour l’histoire dynastique.',
       'Reliefs parmi les plus fins du Nouvel Empire.',
     ],
-    imageSourceUrl: 'https://en.wikipedia.org/wiki/Abydos,_Egypt',
+    imageSourceUrl: 'https://en.wikipedia.org/wiki/Seti_I_Temple_(Abydos)',
   ),
   Monument(
     id: 'temple_esna',
@@ -239,7 +235,6 @@ const monumentsData = [
         'Temple tardif remarquable pour ses colonnes et inscriptions bien conservées.',
     imagePath: 'assets/images/temple_esna.jpeg',
     highlights: [
-      'Photo à venir.',
       'Décor polychrome restauré.',
       'Inscriptions religieuses tardives importantes.',
     ],
@@ -282,7 +277,6 @@ const monumentsData = [
         'Monument de transition architectural entre formes anciennes et pyramides classiques.',
     imagePath: 'assets/images/meidoum.jpeg',
     highlights: [
-      'Photo à venir.',
       'Structure partiellement effondrée très étudiée.',
       'Repère majeur de l’histoire de l’Ancien Empire.',
     ],
@@ -343,20 +337,6 @@ const monumentsData = [
       'Traditions grecques sur un vaste complexe annexe.',
     ],
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Hawara',
-  ),
-  Monument(
-    id: 'temple_seti_abydos',
-    name: 'Temple de Séthi Ier à Abydos',
-    location: 'Abydos',
-    category: 'Temple',
-    importance:
-        'Temple majeur du Nouvel Empire, célèbre pour ses reliefs et pour la liste royale d’Abydos.',
-    imagePath: 'assets/images/temple_seti_1.jpeg',
-    highlights: [
-      'Reliefs raffinés et programme religieux ambitieux.',
-      'Source dynastique de référence.',
-    ],
-    imageSourceUrl: 'https://en.wikipedia.org/wiki/Seti_I_Temple_(Abydos)',
   ),
   Monument(
     id: 'osireion',
