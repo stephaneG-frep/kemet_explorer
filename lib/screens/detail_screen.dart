@@ -78,9 +78,9 @@ class DetailScreen extends StatelessWidget {
             icon: const Icon(Icons.volume_up_rounded),
           ),
           if (onFavoriteToggle != null)
-            IconButton(
-              onPressed: onFavoriteToggle,
-              icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+            _FavoriteButton(
+              initialValue: isFavorite,
+              onToggle: onFavoriteToggle!,
             ),
         ],
       ),
@@ -157,6 +157,36 @@ class DetailScreen extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Garde son propre état: la fiche est une route séparée, que le setState de
+/// l'écran appelant ne reconstruit pas.
+class _FavoriteButton extends StatefulWidget {
+  const _FavoriteButton({required this.initialValue, required this.onToggle});
+
+  final bool initialValue;
+  final VoidCallback onToggle;
+
+  @override
+  State<_FavoriteButton> createState() => _FavoriteButtonState();
+}
+
+class _FavoriteButtonState extends State<_FavoriteButton> {
+  late bool _isFavorite = widget.initialValue;
+
+  void _toggle() {
+    setState(() => _isFavorite = !_isFavorite);
+    widget.onToggle();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: _toggle,
+      tooltip: _isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris',
+      icon: Icon(_isFavorite ? Icons.favorite : Icons.favorite_border),
     );
   }
 }
