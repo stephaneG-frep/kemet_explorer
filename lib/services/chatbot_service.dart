@@ -16,6 +16,14 @@ class ChatProviderConfig {
   final String endpoint;
 }
 
+/// Un message déjà échangé, renvoyé au modèle pour qu'il suive la conversation.
+class ChatTurn {
+  const ChatTurn({required this.text, required this.isUser});
+
+  final String text;
+  final bool isUser;
+}
+
 /// Erreur dont le message, en français, peut être affiché tel quel.
 class ChatbotException implements Exception {
   const ChatbotException(this.message);
@@ -62,6 +70,7 @@ class ChatbotService {
     required ChatProvider provider,
     required String message,
     required ChatProviderConfig config,
+    List<ChatTurn> history = const [],
   }) async {
     final input = message.trim();
     if (input.isEmpty) return '';
@@ -81,10 +90,11 @@ class ChatbotService {
         ? defaultEndpoint(provider)
         : config.endpoint;
 
+    final turns = [...history, ChatTurn(text: input, isUser: true)];
     final answer = await switch (provider) {
-      ChatProvider.anthropic => _callAnthropic(input, apiKey, model, endpoint),
-      ChatProvider.google => _callGoogle(input, apiKey, model, endpoint),
-      _ => _callChatCompletions(input, apiKey, model, endpoint),
+      ChatProvider.anthropic => _callAnthropic(turns, apiKey, model, endpoint),
+      ChatProvider.google => _callGoogle(turns, apiKey, model, endpoint),
+      _ => _callChatCompletions(turns, apiKey, model, endpoint),
     };
     if (answer.trim().isEmpty) {
       throw const ChatbotException(
@@ -94,9 +104,14 @@ class ChatbotService {
     return answer.trim();
   }
 
+  List<Map<String, String>> _messages(List<ChatTurn> turns) => [
+    for (final turn in turns)
+      {'role': turn.isUser ? 'user' : 'assistant', 'content': turn.text},
+  ];
+
   /// Format commun à OpenAI et Mistral.
   Future<String> _callChatCompletions(
-    String message,
+    List<ChatTurn> turns,
     String apiKey,
     String model,
     String endpoint,
@@ -108,7 +123,7 @@ class ChatbotService {
         'model': model,
         'messages': [
           {'role': 'system', 'content': _systemPrompt},
-          {'role': 'user', 'content': message},
+          ..._messages(turns),
         ],
       },
     );
@@ -121,7 +136,7 @@ class ChatbotService {
   }
 
   Future<String> _callAnthropic(
-    String message,
+    List<ChatTurn> turns,
     String apiKey,
     String model,
     String endpoint,
@@ -139,9 +154,7 @@ class ChatbotService {
         'model': model,
         'max_tokens': 16000,
         'system': _systemPrompt,
-        'messages': [
-          {'role': 'user', 'content': message},
-        ],
+        'messages': _messages(turns),
         if (isDefault) ...{
           'output_config': {'effort': 'low'},
           'fallbacks': 'default',
@@ -157,7 +170,7 @@ class ChatbotService {
   }
 
   Future<String> _callGoogle(
-    String message,
+    List<ChatTurn> turns,
     String apiKey,
     String model,
     String endpoint,
@@ -173,12 +186,13 @@ class ChatbotService {
           ],
         },
         'contents': [
-          {
-            'role': 'user',
-            'parts': [
-              {'text': message},
-            ],
-          },
+          for (final turn in turns)
+            {
+              'role': turn.isUser ? 'user' : 'model',
+              'parts': [
+                {'text': turn.text},
+              ],
+            },
         ],
       },
     );

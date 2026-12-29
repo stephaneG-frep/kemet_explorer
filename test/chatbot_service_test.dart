@@ -30,19 +30,74 @@ void main() {
 
   tearDown(() => server.close(force: true));
 
-  Future<String> ask(ChatProvider provider, {String key = 'cle-test'}) =>
-      service.reply(
-        provider: provider,
-        message: 'Qui est Râ ?',
-        config: ChatProviderConfig(
-          apiKey: key,
-          endpoint: 'http://127.0.0.1:${server.port}/api',
-        ),
-      );
+  Future<String> ask(
+    ChatProvider provider, {
+    String key = 'cle-test',
+    List<ChatTurn> history = const [],
+  }) => service.reply(
+    provider: provider,
+    history: history,
+    message: 'Qui est Râ ?',
+    config: ChatProviderConfig(
+      apiKey: key,
+      endpoint: 'http://127.0.0.1:${server.port}/api',
+    ),
+  );
 
   Matcher fails(String text) => throwsA(
     isA<ChatbotException>().having((e) => e.message, 'message', contains(text)),
   );
+
+  group('Mémoire de la conversation', () {
+    const history = [
+      ChatTurn(text: 'Bonjour', isUser: true),
+      ChatTurn(text: 'Bienvenue', isUser: false),
+    ];
+
+    for (final provider in [ChatProvider.openai, ChatProvider.anthropic]) {
+      test('$provider renvoie les échanges précédents', () async {
+        answer = {
+          'choices': [
+            {
+              'message': {'content': 'ok'},
+            },
+          ],
+          'content': [
+            {'type': 'text', 'text': 'ok'},
+          ],
+        };
+        await ask(provider, history: history);
+        final sent = (body['messages'] as List)
+            .where((m) => m['role'] != 'system')
+            .map((m) => '${m['role']}: ${m['content']}');
+        expect(sent, [
+          'user: Bonjour',
+          'assistant: Bienvenue',
+          'user: Qui est Râ ?',
+        ]);
+      });
+    }
+
+    test('Google renvoie les échanges précédents', () async {
+      answer = {
+        'candidates': [
+          {
+            'content': {
+              'parts': [
+                {'text': 'ok'},
+              ],
+            },
+          },
+        ],
+      };
+      await ask(ChatProvider.google, history: history);
+      expect((body['contents'] as List).map((c) => c['role']), [
+        'user',
+        'model',
+        'user',
+      ]);
+    });
+  });
 
   test('Anthropic: envoie la question et ignore la réflexion', () async {
     answer = {
