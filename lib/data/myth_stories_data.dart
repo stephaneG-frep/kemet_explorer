@@ -184,7 +184,7 @@ const mythStoriesData = [
         'Khonsou est invoqué pour guérir une princesse lointaine frappée d’un mal mystérieux.',
     story:
         'Une princesse étrangère tombe gravement malade, et les guérisseurs locaux échouent. Le pharaon envoie alors une statue sacrée de Khonsou, dieu lunaire et guérisseur, accompagnée de prêtres. À l’arrivée du dieu, le mal recule et la princesse retrouve la santé. Le récit montre le prestige religieux de l’Égypte et la circulation des cultes au-delà de ses frontières. Il insiste aussi sur la puissance thérapeutique des rites et de la présence divine.',
-    imagePath: 'assets/images/khonsou.png',
+    imagePath: 'assets/images/khonsou.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Khonsu',
     keyLessons: [
       'Le soin peut unir des peuples différents.',
@@ -214,7 +214,7 @@ const mythStoriesData = [
         'Un marin perdu rencontre un grand serpent qui lui révèle le sens de l’épreuve.',
     story:
         'Après un naufrage, un marin échoue sur une île merveilleuse. Il y rencontre un immense serpent qui lui parle avec sagesse. Le serpent lui annonce qu’il sera sauvé et retrouvera sa maison, mais que l’île disparaîtra ensuite. Rentré vivant, le marin comprend que la peur n’est pas une fin: elle peut devenir passage vers une parole plus profonde. Ce récit ancien, entre merveilleux et réflexion morale, parle de confiance au cœur de l’incertitude.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     imageSourceUrl:
         'https://en.wikipedia.org/wiki/Tale_of_the_shipwrecked_sailor',
     keyLessons: [
@@ -306,7 +306,7 @@ const mythStoriesData = [
         'Le soleil franchit des portes nocturnes gardées avant de renaître.',
     story:
         'Dans ce grand texte funéraire, la nuit est divisée en sections séparées par des portes gardées. Le dieu solaire doit prononcer les noms justes et suivre l’ordre du parcours pour continuer sa route. Les âmes justes sont associées à ce mouvement vers la lumière, tandis que le désordre est tenu à distance. Le récit transforme le voyage nocturne en pédagogie spirituelle: franchir chaque étape avec justesse.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Book_of_Gates',
     keyLessons: [
       'Connaître les passages, c’est traverser la peur.',

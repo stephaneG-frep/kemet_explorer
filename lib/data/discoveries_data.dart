@@ -149,7 +149,7 @@ const archaeologistsData = [
     specialty: 'Linguistique et épigraphie',
     contribution:
         'Père du déchiffrement des hiéroglyphes grâce à la pierre de Rosette.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Champollion',
     highlights: [
       'Lettre à M. Dacier (1822), étape fondatrice de l’égyptologie.',
@@ -161,7 +161,7 @@ const archaeologistsData = [
     era: '1874-1939',
     specialty: 'Archéologie de terrain',
     contribution: 'Découvreur de la tombe de Toutânkhamon avec Lord Carnarvon.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Howard_Carter',
     highlights: ['Méthode de fouille et d’inventaire très rigoureuse.'],
   ),
@@ -172,7 +172,7 @@ const archaeologistsData = [
     specialty: 'Organisation patrimoniale',
     contribution:
         'Fondateur du Service des Antiquités égyptiennes et du musée de Boulaq.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Auguste_Mariette',
     highlights: ['Rôle majeur dans la protection des antiquités en Égypte.'],
   ),
@@ -183,7 +183,7 @@ const archaeologistsData = [
     specialty: 'Méthodologie archéologique',
     contribution:
         'Pionnier de la datation relative et des méthodes stratigraphiques.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Flinders_Petrie',
     highlights: ['A posé des standards modernes de fouille.'],
   ),
@@ -194,7 +194,7 @@ const archaeologistsData = [
     specialty: 'Exploration de monuments',
     contribution:
         'Explorateur ayant dégagé et documenté plusieurs sites majeurs de Haute-Égypte.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Giovanni_Battista_Belzoni',
     highlights: ['Personnage-clé des débuts de l’égyptologie européenne.'],
   ),
@@ -205,7 +205,7 @@ const archaeologistsData = [
     specialty: 'Philologie et conservation',
     contribution:
         'Directeur du Service des Antiquités, acteur majeur des politiques de préservation.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Gaston_Maspero',
     highlights: ['Implication forte dans l’étude des textes funéraires.'],
   ),
@@ -216,7 +216,7 @@ const archaeologistsData = [
     specialty: 'Fouilles stratifiées',
     contribution:
         'Travaux majeurs à Gizeh et en Nubie, avec une documentation méthodique.',
-    imagePath: 'assets/images/gizeh.jpg',
+    imagePath: 'assets/images/gizeh.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/George_Andrew_Reisner',
     highlights: ['Archives de terrain encore exploitées aujourd’hui.'],
   ),
@@ -227,7 +227,7 @@ const archaeologistsData = [
     specialty: 'Période archaïque',
     contribution:
         'A approfondi la connaissance des premières dynasties à Saqqarah.',
-    imagePath: 'assets/images/saqqarah.jpg',
+    imagePath: 'assets/images/saqqarah.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Walter_Bryan_Emery',
     highlights: ['Référence pour les tombes des élites thinite.'],
   ),
@@ -238,7 +238,7 @@ const archaeologistsData = [
     specialty: 'Mummy studies',
     contribution:
         'Connu pour la vulgarisation scientifique autour des momies égyptiennes.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Bob_Brier',
     highlights: ['A rendu l’égyptologie accessible au grand public.'],
   ),
@@ -249,7 +249,7 @@ const archaeologistsData = [
     specialty: 'Gestion de sites et communication patrimoniale',
     contribution:
         'Figure contemporaine de la mise en valeur des sites de Gizeh et de Saqqarah.',
-    imagePath: 'assets/images/sphinx.jpg',
+    imagePath: 'assets/images/sphinx.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Zahi_Hawass',
     highlights: [
       'Nombreux projets médiatiques et expositions internationales.',
@@ -261,7 +261,7 @@ const archaeologistsData = [
     era: 'Née en 1965',
     specialty: 'Archéozoologie et pratiques funéraires',
     contribution: 'Spécialiste des momies animales et des cultes associés.',
-    imagePath: 'assets/images/kemet_1.png',
+    imagePath: 'assets/images/kemet_1.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Salima_Ikram',
     highlights: ['Travaux académiques de référence sur les animaux sacrés.'],
   ),
@@ -272,7 +272,7 @@ const archaeologistsData = [
     specialty: 'Plateau de Gizeh',
     contribution:
         'Recherches majeures sur l’urbanisme, les chantiers et le Sphinx à Gizeh.',
-    imagePath: 'assets/images/gizeh.jpg',
+    imagePath: 'assets/images/gizeh.webp',
     sourceUrl: 'https://en.wikipedia.org/wiki/Mark_Lehner',
     highlights: ['Études sur les villages d’ouvriers des pyramides.'],
   ),

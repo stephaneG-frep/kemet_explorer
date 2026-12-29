@@ -8,8 +8,7 @@ const monumentsData = [
     category: 'Pyramides',
     importance:
         'Chef-d’œuvre funéraire de l’Ancien Empire. Elles montrent la maîtrise technique et la dimension religieuse du pouvoir royal.',
-    imagePath: 'assets/images/gizeh.jpg',
-    altImagePath: 'assets/images/gizeh.webp',
+    imagePath: 'assets/images/gizeh.webp',
     highlights: [
       'Complexe incluant Khéops, Khéphren et Mykérinos.',
       'Ensemble emblématique de la IVe dynastie.',
@@ -23,8 +22,7 @@ const monumentsData = [
     category: 'Statue monumentale',
     importance:
         'Statue emblématique associant force royale et mystère. Elle gardait symboliquement l’accès aux monuments funéraires.',
-    imagePath: 'assets/images/sphinx.jpg',
-    altImagePath: 'assets/images/sphinx.webp',
+    imagePath: 'assets/images/sphinx.webp',
     highlights: [
       'Corps de lion et tête royale.',
       'Symbole majeur de la royauté et de la protection sacrée.',
@@ -38,8 +36,8 @@ const monumentsData = [
     category: 'Nécropole',
     importance:
         'Site majeur avec la pyramide à degrés de Djéser, étape clé de l’évolution de l’architecture pyramidale.',
-    imagePath: 'assets/images/saqqarah_necropole_custom.png',
-    altImagePath: 'assets/images/saqqarah_v2.webp',
+    imagePath: 'assets/images/saqqarah_necropole_custom.webp',
+    altImagePath: 'assets/images/saqqarah.webp',
     highlights: [
       'Immense nécropole liée à Memphis.',
       'Laboratoire architectural des premières grandes pyramides.',
@@ -53,8 +51,7 @@ const monumentsData = [
     category: 'Pyramides',
     importance:
         'Première grande pyramide monumentale d’Égypte, tournant majeur de l’architecture funéraire.',
-    imagePath: 'assets/images/saqqarah.jpg',
-    altImagePath: 'assets/images/saqqarah.webp',
+    imagePath: 'assets/images/saqqarah.webp',
     highlights: [
       'Attribuée à Djéser et à Imhotep.',
       'Transition clé entre mastaba et pyramide monumentale.',
@@ -68,8 +65,7 @@ const monumentsData = [
     category: 'Temple',
     importance:
         'Immense complexe religieux dédié notamment à Amon, agrandi pendant des siècles.',
-    imagePath: 'assets/images/karnak.jpg',
-    altImagePath: 'assets/images/karnak.webp',
+    imagePath: 'assets/images/karnak.webp',
     highlights: [
       'Salle hypostyle monumentale.',
       'Centre religieux majeur du Nouvel Empire.',
@@ -83,8 +79,7 @@ const monumentsData = [
     category: 'Temple',
     importance:
         'Temple majeur lié à la royauté et aux grandes fêtes comme l’Opet.',
-    imagePath: 'assets/images/louxor.jpg',
-    altImagePath: 'assets/images/louxor.webp',
+    imagePath: 'assets/images/louxor.webp',
     highlights: [
       'Relié à Karnak par une avenue processionnelle.',
       'Lieu central des célébrations royales.',
@@ -98,8 +93,7 @@ const monumentsData = [
     category: 'Nécropole',
     importance:
         'Nécropole royale du Nouvel Empire avec des tombes décorées du voyage dans l’au-delà.',
-    imagePath: 'assets/images/vallee_rois.jpg',
-    altImagePath: 'assets/images/vallee_rois.webp',
+    imagePath: 'assets/images/vallee_rois.webp',
     highlights: [
       'Tombeaux de nombreux pharaons.',
       'Textes et décors funéraires majeurs.',
@@ -113,8 +107,7 @@ const monumentsData = [
     category: 'Temple funéraire',
     importance:
         'Ensemble funéraire spectaculaire, notamment le temple d’Hatchepsout.',
-    imagePath: 'assets/images/deir_el_bahari.jpg',
-    altImagePath: 'assets/images/deir_el_bahari.webp',
+    imagePath: 'assets/images/deir_el_bahari.webp',
     highlights: [
       'Architecture en terrasses.',
       'Site emblématique du règne d’Hatchepsout.',
@@ -128,8 +121,7 @@ const monumentsData = [
     category: 'Temple rupestre',
     importance:
         'Temples de Ramsès II creusés dans la roche, déplacés au XXe siècle pour leur sauvegarde.',
-    imagePath: 'assets/images/abou_simbel.jpg',
-    altImagePath: 'assets/images/abou_simbel.webp',
+    imagePath: 'assets/images/abou_simbel.webp',
     highlights: [
       'Façades colossales de Ramsès II.',
       'Exploit international de sauvegarde patrimoniale.',
@@ -143,8 +135,7 @@ const monumentsData = [
     category: 'Temple',
     importance:
         'Sanctuaire célèbre d’Isis, déplacé après la construction du haut barrage d’Assouan.',
-    imagePath: 'assets/images/philae.jpg',
-    altImagePath: 'assets/images/philae.webp',
+    imagePath: 'assets/images/philae.webp',
     highlights: [
       'Centre cultuel important dédié à Isis.',
       'Reconstruction sur l’île d’Agilkia.',
@@ -157,8 +148,7 @@ const monumentsData = [
     location: 'Haute-Égypte',
     category: 'Temple',
     importance: 'Un des temples les mieux conservés d’Égypte, dédié à Horus.',
-    imagePath: 'assets/images/edfou.jpg',
-    altImagePath: 'assets/images/edfou.webp',
+    imagePath: 'assets/images/edfou.webp',
     highlights: [
       'Conservation exceptionnelle.',
       'Rituels tardifs bien documentés.',
@@ -172,8 +162,7 @@ const monumentsData = [
     category: 'Temple',
     importance:
         'Grand centre cultuel d’Hathor, célèbre pour ses reliefs et son décor astronomique.',
-    imagePath: 'assets/images/denderah.jpg',
-    altImagePath: 'assets/images/denderah.webp',
+    imagePath: 'assets/images/denderah.webp',
     highlights: [
       'Décor astronomique célèbre.',
       'Excellente conservation des reliefs.',
@@ -187,7 +176,7 @@ const monumentsData = [
     category: 'Temple',
     importance:
         'Temple double unique dédié à Sobek et Horus l’Ancien, remarquable par son plan symétrique.',
-    imagePath: 'assets/images/temple_kom_ombo.png',
+    imagePath: 'assets/images/temple_kom_ombo.webp',
     highlights: [
       'Photo à venir.',
       'Double sanctuaire et double axe rituel.',
@@ -233,7 +222,7 @@ const monumentsData = [
     category: 'Temple',
     importance:
         'Sanctuaire majeur du culte d’Osiris et célèbre pour la liste royale d’Abydos.',
-    imagePath: 'assets/images/temple_abydos.png',
+    imagePath: 'assets/images/temple_abydos.webp',
     highlights: [
       'Photo à venir.',
       'Liste d’Abydos essentielle pour l’histoire dynastique.',
@@ -263,7 +252,7 @@ const monumentsData = [
     category: 'Site urbain',
     importance:
         'Ville fondée par Akhenaton pour le culte d’Aton, capitale d’une réforme religieuse majeure.',
-    imagePath: 'assets/images/amarna_custom.png',
+    imagePath: 'assets/images/amarna_custom.webp',
     highlights: [
       'Urbanisme conçu pour un projet idéologique.',
       'Témoignage direct de la période amarnienne.',
@@ -277,7 +266,7 @@ const monumentsData = [
     category: 'Pyramides',
     importance:
         'Site clé de l’évolution pyramidale, avec des monuments associés à Snéfrou.',
-    imagePath: 'assets/images/dahchour_custom.png',
+    imagePath: 'assets/images/dahchour_custom.webp',
     highlights: [
       'Pyramide rhomboïdale et pyramide rouge.',
       'Étape technique avant Gizeh.',

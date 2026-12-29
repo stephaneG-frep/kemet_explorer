@@ -108,7 +108,7 @@ const godsData = [
     symbol: 'Bâton composite',
     description:
         'Ptah est une grande divinité de Memphis. Il est associé à la création par la pensée et la parole, ainsi qu’aux artisans et aux bâtisseurs.',
-    imagePath: 'assets/images/ptah.png',
+    imagePath: 'assets/images/ptah.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptah',
   ),
@@ -119,7 +119,7 @@ const godsData = [
     symbol: 'Lionne et disque solaire',
     description:
         'Sekhmet incarne une force redoutable, protectrice du roi et destructrice des ennemis. Elle est aussi invoquée pour la médecine et la guérison.',
-    imagePath: 'assets/images/sekhmet.png',
+    imagePath: 'assets/images/sekhmet.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Sekhmet',
   ),
@@ -130,7 +130,7 @@ const godsData = [
     symbol: 'Bélier et tour de potier',
     description:
         'Khnoum est lié aux sources du Nil et à la création de l’être humain, qu’il façonne symboliquement sur son tour de potier.',
-    imagePath: 'assets/images/khnoum.png',
+    imagePath: 'assets/images/khnoum.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Khnum',
   ),
@@ -141,7 +141,7 @@ const godsData = [
     symbol: 'Crocodile',
     description:
         'Sobek unit puissance militaire, fertilité et force des eaux. Son culte est particulièrement important dans les régions du Fayoum.',
-    imagePath: 'assets/images/sobek.png',
+    imagePath: 'assets/images/sobek.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Sobek',
   ),
@@ -152,7 +152,7 @@ const godsData = [
     symbol: 'Hiéroglyphe du palais et du panier',
     description:
         'Nephthys accompagne Isis dans les récits funéraires. Elle protège les morts et veille sur les rituels de passage vers l’au-delà.',
-    imagePath: 'assets/images/nephthys.png',
+    imagePath: 'assets/images/nephthys.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Nephthys',
   ),
@@ -163,7 +163,7 @@ const godsData = [
     symbol: 'Voûte céleste étoilée',
     description:
         'Nout est figurée comme l’arche du ciel qui enveloppe le monde. Elle avale le soleil au couchant et le met au monde à l’aube.',
-    imagePath: 'assets/images/nout.png',
+    imagePath: 'assets/images/nout.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Nut_(goddess)',
   ),
@@ -174,7 +174,7 @@ const godsData = [
     symbol: 'Oie',
     description:
         'Geb représente la terre fertile. Avec Nout, il forme un couple cosmique fondamental dans la compréhension égyptienne de l’univers.',
-    imagePath: 'assets/images/geb.png',
+    imagePath: 'assets/images/geb.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Geb',
   ),
@@ -185,7 +185,7 @@ const godsData = [
     symbol: 'Double plume',
     description:
         'Amon devient une divinité centrale du Nouvel Empire. Souvent uni à Râ, il incarne une puissance créatrice et royale.',
-    imagePath: 'assets/images/amon.png',
+    imagePath: 'assets/images/amon.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amun',
   ),
@@ -196,7 +196,7 @@ const godsData = [
     symbol: 'Disque lunaire',
     description:
         'Khonsou est associé à la lune, au temps et à la guérison. Il fait partie de la triade thébaine avec Amon et Mout.',
-    imagePath: 'assets/images/khonsou.png',
+    imagePath: 'assets/images/khonsou.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Khonsu',
   ),
@@ -207,7 +207,7 @@ const godsData = [
     symbol: 'Couronne double',
     description:
         'Mout est une déesse maternelle et royale. Son culte souligne la protection du royaume et la dimension familiale du panthéon.',
-    imagePath: 'assets/images/mout.png',
+    imagePath: 'assets/images/mout.webp',
     useCartouche: false,
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Mut',
   ),
