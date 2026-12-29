@@ -1,5 +1,199 @@
 import 'package:flutter/material.dart';
 
+/// Signes d’après les titulatures de Wikipédia, mis bout à bout: sur les
+/// monuments, ils sont regroupés en petits carrés.
+const cartouchesData = [
+  CartoucheItem(
+    name: 'Narmer',
+    kind: 'Nom d’Horus',
+    royalName: 'Narmer',
+    transliteration: 'nꜥr-mr',
+    hieroglyphs: '𓍋',
+    era: 'Période thinite',
+    note:
+        'Le signe du poisson-chat (nꜥr), qui précède ce ciseau (mr), manque dans les polices courantes.',
+  ),
+  CartoucheItem(
+    name: 'Djéser',
+    kind: 'Nom d’Horus',
+    royalName: 'Netjerikhet',
+    transliteration: 'nṯrj-ẖt',
+    hieroglyphs: '𓊹𓂋𓄡',
+    era: 'Ancien Empire',
+  ),
+  CartoucheItem(
+    name: 'Khéops',
+    kind: 'Nom de naissance',
+    royalName: 'Khoufou',
+    transliteration: 'ḫwfw',
+    hieroglyphs: '𓐍𓅱𓆑𓅱',
+    era: 'Ancien Empire',
+  ),
+  CartoucheItem(
+    name: 'Khéphren',
+    kind: 'Nom de naissance',
+    royalName: 'Khafrê',
+    transliteration: 'ḫꜥ.f-rꜥ',
+    hieroglyphs: '𓇳𓈍𓆑',
+    era: 'Ancien Empire',
+  ),
+  CartoucheItem(
+    name: 'Mykérinos',
+    kind: 'Nom de naissance',
+    royalName: 'Menkaourê',
+    transliteration: 'mn-kꜣw-rꜥ',
+    hieroglyphs: '𓇳𓏠𓂓𓂓𓂓',
+    era: 'Ancien Empire',
+  ),
+  CartoucheItem(
+    name: 'Pépi Ier',
+    kind: 'Nom de naissance',
+    royalName: 'Pépi',
+    transliteration: 'ppy',
+    hieroglyphs: '𓊪𓊪𓇋𓇋',
+    era: 'Ancien Empire',
+  ),
+  CartoucheItem(
+    name: 'Sésostris III',
+    kind: 'Nom de trône',
+    royalName: 'Khakaourê',
+    transliteration: 'ḫꜥ-kꜣw-rꜥ',
+    hieroglyphs: '𓇳𓈍𓂓𓂓𓂓',
+    era: 'Moyen Empire',
+  ),
+  CartoucheItem(
+    name: 'Amenemhat III',
+    kind: 'Nom de trône',
+    royalName: 'Nimaâtrê',
+    transliteration: 'nj-mꜣꜥt-rꜥ',
+    hieroglyphs: '𓇳𓈖𓁦',
+    era: 'Moyen Empire',
+  ),
+  CartoucheItem(
+    name: 'Hatchepsout',
+    kind: 'Nom de trône',
+    royalName: 'Maâtkarê',
+    transliteration: 'mꜣꜥt-kꜣ-rꜥ',
+    hieroglyphs: '𓇳𓁦𓂓',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Thoutmôsis III',
+    kind: 'Nom de trône',
+    royalName: 'Menkhéperrê',
+    transliteration: 'mn-ḫpr-rꜥ',
+    hieroglyphs: '𓇳𓏠𓆣',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Amenhotep III',
+    kind: 'Nom de trône',
+    royalName: 'Nebmaâtrê',
+    transliteration: 'nb-mꜣꜥt-rꜥ',
+    hieroglyphs: '𓇳𓁦𓎟',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Akhenaton',
+    kind: 'Nom de trône',
+    royalName: 'Néferkhéperourê Ouâenrê',
+    transliteration: 'nfr-ḫprw-rꜥ wꜥ-n-rꜥ',
+    hieroglyphs: '𓇳𓄤𓆣𓏪𓇳𓌡𓈖',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Toutânkhamon',
+    kind: 'Nom de trône',
+    royalName: 'Nebkhéperourê',
+    transliteration: 'nb-ḫprw-rꜥ',
+    hieroglyphs: '𓇳𓆣𓏥𓎟',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Séthi Ier',
+    kind: 'Nom de trône',
+    royalName: 'Menmaâtrê',
+    transliteration: 'mn-mꜣꜥt-rꜥ',
+    hieroglyphs: '𓇳𓁦𓏠',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Mérenptah',
+    kind: 'Nom de trône',
+    royalName: 'Baenrê Merynetjerou',
+    transliteration: 'bꜣ-n-rꜥ mry-nṯrw',
+    hieroglyphs: '𓇳𓃞𓈖𓈘𓊹𓊹𓊹',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Ramsès II',
+    kind: 'Nom de trône',
+    royalName: 'Ousermaâtrê Setepenrê',
+    transliteration: 'wsr-mꜣꜥt-rꜥ stp.n-rꜥ',
+    hieroglyphs: '𓇳𓄊𓁦𓇳𓍉𓈖',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Ramsès III',
+    kind: 'Nom de trône',
+    royalName: 'Ousermaâtrê Meryamon',
+    transliteration: 'wsr-mꜣꜥt-rꜥ mry-jmn',
+    hieroglyphs: '𓇳𓄊𓁦𓈘𓇋𓏠𓈖',
+    era: 'Nouvel Empire',
+  ),
+  CartoucheItem(
+    name: 'Sheshonq Ier',
+    kind: 'Nom de trône',
+    royalName: 'Hedjkhéperrê Setepenrê',
+    transliteration: 'ḥḏ-ḫpr-rꜥ stp.n-rꜥ',
+    hieroglyphs: '𓇳𓋑𓆣𓇳𓍉𓈖',
+    era: 'Troisième Période intermédiaire',
+  ),
+  CartoucheItem(
+    name: 'Psammétique Ier',
+    kind: 'Nom de trône',
+    royalName: 'Ouahibrê',
+    transliteration: 'wꜣḥ-jb-rꜥ',
+    hieroglyphs: '𓇳𓎝𓄣',
+    era: 'Basse époque',
+  ),
+  CartoucheItem(
+    name: 'Néchao II',
+    kind: 'Nom de trône',
+    royalName: 'Ouhemibrê',
+    transliteration: 'wḥm-jb-rꜥ',
+    hieroglyphs: '𓇳𓄙𓄣',
+    era: 'Basse époque',
+  ),
+  CartoucheItem(
+    name: 'Nectanébo II',
+    kind: 'Nom de trône',
+    royalName: 'Senedjemibrê',
+    transliteration: 'snḏm-jb-rꜥ',
+    hieroglyphs: '𓁚𓋴𓇛𓄣',
+    era: 'Basse époque',
+    note: 'Début du nom: le cartouche complet ajoute « choisi d’Onouris ».',
+  ),
+  CartoucheItem(
+    name: 'Ptolémée Ier',
+    kind: 'Nom de naissance',
+    royalName: 'Ptolémée',
+    transliteration: 'ptwlmys',
+    hieroglyphs: '𓊪𓏏𓍯𓃭𓐝𓇋𓇋𓋴',
+    era: 'Ptolémaïque',
+    note: 'Un nom grec, écrit avec des signes-sons.',
+  ),
+  CartoucheItem(
+    name: 'Cléopâtre VII',
+    kind: 'Nom de naissance',
+    royalName: 'Cléopâtre',
+    transliteration: 'qlwpdrt',
+    hieroglyphs: '𓈎𓃭𓇋𓍯𓊪𓄿𓂧𓂋𓏏𓄿𓆇',
+    era: 'Ptolémaïque',
+    note: 'Un nom grec, écrit avec des signes-sons.',
+  ),
+];
+
 class CartouchesScreen extends StatefulWidget {
   const CartouchesScreen({super.key});
 
@@ -11,178 +205,17 @@ class _CartouchesScreenState extends State<CartouchesScreen> {
   String query = '';
   String selectedEra = 'Toutes';
 
-  final cartouches = const [
-    _CartoucheItem(
-      name: 'Narmer',
-      throneName: 'Nar-mer',
-      transliteration: 'nꜥr-mr',
-      hieroglyphs: '𓈖𓄿𓂋 𓅓𓂋',
-      era: 'Période thinite',
-    ),
-    _CartoucheItem(
-      name: 'Djéser',
-      throneName: 'Netjerikhet',
-      transliteration: 'nṯr-jḫt',
-      hieroglyphs: '𓊹𓇋𓐍𓏏',
-      era: 'Ancien Empire',
-    ),
-    _CartoucheItem(
-      name: 'Khéops',
-      throneName: 'Khnum-Khufu',
-      transliteration: 'ḫwfw',
-      hieroglyphs: '𓎡𓅱𓆑𓅱',
-      era: 'Ancien Empire',
-    ),
-    _CartoucheItem(
-      name: 'Khéphren',
-      throneName: 'Khafrê',
-      transliteration: 'ḫꜥ-f-rꜥ',
-      hieroglyphs: '𓐍𓂝𓆑𓂋𓂝',
-      era: 'Ancien Empire',
-    ),
-    _CartoucheItem(
-      name: 'Mykérinos',
-      throneName: 'Menkaourê',
-      transliteration: 'mn-kꜣw-rꜥ',
-      hieroglyphs: '𓌳𓈖𓂓𓅱𓂋𓂝',
-      era: 'Ancien Empire',
-    ),
-    _CartoucheItem(
-      name: 'Pépi Ier',
-      throneName: 'Meryrê',
-      transliteration: 'mry-rꜥ',
-      hieroglyphs: '𓌳𓂋𓇌𓂋𓂝',
-      era: 'Ancien Empire',
-    ),
-    _CartoucheItem(
-      name: 'Sésostris III',
-      throneName: 'Khakaourê',
-      transliteration: 'ḫꜥ-kꜣw-rꜥ',
-      hieroglyphs: '𓐍𓂝𓂓𓅱𓂋𓂝',
-      era: 'Moyen Empire',
-    ),
-    _CartoucheItem(
-      name: 'Amenemhat III',
-      throneName: 'Ni-maât-Rê',
-      transliteration: 'nj-mꜣꜥt-rꜥ',
-      hieroglyphs: '𓈖𓇋𓌳𓂝𓏏𓂋𓂝',
-      era: 'Moyen Empire',
-    ),
-    _CartoucheItem(
-      name: 'Hatchepsout',
-      throneName: 'Maâtkarê',
-      transliteration: 'm3ꜥt-k3-rꜥ',
-      hieroglyphs: '𓌳𓂝𓏏𓂓𓂋𓂝',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Thoutmôsis III',
-      throneName: 'Menkheperrê',
-      transliteration: 'mn-ḫpr-rꜥ',
-      hieroglyphs: '𓌳𓈖𓐍𓊪𓂋𓂋𓂝',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Amenhotep III',
-      throneName: 'Nebmaâtrê',
-      transliteration: 'nb-m3ꜥt-rꜥ',
-      hieroglyphs: '𓎟𓌳𓂝𓏏𓂋𓂝',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Akhenaton',
-      throneName: 'Néferkhéperourê',
-      transliteration: 'nfr-ḫprw-rꜥ',
-      hieroglyphs: '𓄤𓆑𓂋𓐍𓊪𓂋𓅱𓂋𓂝',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Toutânkhamon',
-      throneName: 'Nebkhéperourê',
-      transliteration: 'nb-ḫprw-rꜥ',
-      hieroglyphs: '𓎟𓐍𓊪𓂋𓅱𓂋𓂝',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Séthi Ier',
-      throneName: 'Menmaâtrê',
-      transliteration: 'mn-m3ꜥt-rꜥ',
-      hieroglyphs: '𓌳𓈖𓌳𓂝𓏏𓂋𓂝',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Mérenptah',
-      throneName: 'Baenrê-Meryamon',
-      transliteration: 'bꜣ-n-rꜥ mry-imn',
-      hieroglyphs: '𓃀𓄿𓈖𓂋𓂝 𓌳𓂋𓇌𓇋𓅓𓈖',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Ramsès II',
-      throneName: 'Ousermaâtrê Setepenrê',
-      transliteration: 'wsr-m3ꜥt-rꜥ stp-n-rꜥ',
-      hieroglyphs: '𓅱𓋴𓂋𓌳𓂝𓏏𓂋𓂝 𓋴𓏏𓊪𓈖𓂋𓂝',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Ramsès III',
-      throneName: 'Ousermaâtrê-Meryamon',
-      transliteration: 'wsr-m3ꜥt-rꜥ mry-imn',
-      hieroglyphs: '𓅱𓋴𓂋𓌳𓂝𓏏𓂋𓂝 𓌳𓂋𓇌𓇋𓅓𓈖',
-      era: 'Nouvel Empire',
-    ),
-    _CartoucheItem(
-      name: 'Sheshonq Ier',
-      throneName: 'Hedjkheperrê Setepenrê',
-      transliteration: 'ḥḏ-ḫpr-rꜥ stp-n-rꜥ',
-      hieroglyphs: '𓉔𓆓𓐍𓊪𓂋𓂋𓂝 𓋴𓏏𓊪𓈖𓂋𓂝',
-      era: 'Troisième Période intermédiaire',
-    ),
-    _CartoucheItem(
-      name: 'Psammétique Ier',
-      throneName: 'Ouahibrê',
-      transliteration: 'w3ḥ-jb-rꜥ',
-      hieroglyphs: '𓅱𓄿𓎛𓇋𓃀𓂋𓂝',
-      era: 'Basse époque',
-    ),
-    _CartoucheItem(
-      name: 'Néchao II',
-      throneName: 'Ouahibrê-Nekau',
-      transliteration: 'w3ḥ-jb-rꜥ n-k3w',
-      hieroglyphs: '𓅱𓄿𓎛𓇋𓃀𓂋𓂝 𓈖𓂓𓅱',
-      era: 'Basse époque',
-    ),
-    _CartoucheItem(
-      name: 'Nectanébo II',
-      throneName: 'Nakhthorheb',
-      transliteration: 'nḫt-ḥr-ḥbyt',
-      hieroglyphs: '𓈖𓐍𓏏𓉔𓂋𓉔𓃀𓇌𓏏',
-      era: 'Basse époque',
-    ),
-    _CartoucheItem(
-      name: 'Ptolémée Ier',
-      throneName: 'Ptolémée Sôter',
-      transliteration: 'ptwlmys swtr',
-      hieroglyphs: '𓊪𓏏𓅱𓃭𓅓𓇌𓋴 𓋴𓅱𓏏𓂋',
-      era: 'Ptolémaïque',
-    ),
-    _CartoucheItem(
-      name: 'Cléopâtre VII',
-      throneName: 'Kleopatra Philopator',
-      transliteration: 'kljwp3dr3',
-      hieroglyphs: '𓎡𓃭𓏭𓅱𓊪𓄿𓂧𓂋𓄿',
-      era: 'Ptolémaïque',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final eras = <String>{'Toutes', ...cartouches.map((e) => e.era)}.toList();
-    final filtered = cartouches.where((c) {
+    final eras = <String>{
+      'Toutes',
+      ...cartouchesData.map((e) => e.era),
+    }.toList();
+    final filtered = cartouchesData.where((c) {
       final q = query.toLowerCase();
       final matchesQuery =
           c.name.toLowerCase().contains(q) ||
-          c.throneName.toLowerCase().contains(q) ||
+          c.royalName.toLowerCase().contains(q) ||
           c.transliteration.toLowerCase().contains(q);
       final matchesEra = selectedEra == 'Toutes' || c.era == selectedEra;
       return matchesQuery && matchesEra;
@@ -236,11 +269,20 @@ class _CartouchesScreenState extends State<CartouchesScreen> {
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           const SizedBox(height: 4),
-                          Text('${item.era} • ${item.throneName}'),
+                          Text(item.era),
+                          Text('${item.kind}: ${item.royalName}'),
                           const SizedBox(height: 10),
-                          _CartoucheGlyph(name: item.hieroglyphs),
+                          _CartoucheGlyph(
+                            name: item.hieroglyphs,
+                            isSerekh: item.isSerekh,
+                          ),
                           const SizedBox(height: 8),
                           Text('Translittération: ${item.transliteration}'),
+                          if (item.isSerekh)
+                            const Text(
+                              'Ce nom s’écrit dans un serekh (façade de palais), pas dans un cartouche.',
+                            ),
+                          if (item.note != null) Text(item.note!),
                         ],
                       ),
                     ),
@@ -256,14 +298,18 @@ class _CartouchesScreenState extends State<CartouchesScreen> {
 }
 
 class _CartoucheGlyph extends StatelessWidget {
-  const _CartoucheGlyph({required this.name});
+  const _CartoucheGlyph({required this.name, required this.isSerekh});
 
   final String name;
+  final bool isSerekh;
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _CartouchePainter(color: Theme.of(context).colorScheme.primary),
+      painter: _CartouchePainter(
+        color: Theme.of(context).colorScheme.primary,
+        isSerekh: isSerekh,
+      ),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
@@ -280,9 +326,10 @@ class _CartoucheGlyph extends StatelessWidget {
 }
 
 class _CartouchePainter extends CustomPainter {
-  const _CartouchePainter({required this.color});
+  const _CartouchePainter({required this.color, required this.isSerekh});
 
   final Color color;
+  final bool isSerekh;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -290,6 +337,19 @@ class _CartouchePainter extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.4;
+
+    if (isSerekh) {
+      final frame = Rect.fromLTWH(6, 4, size.width - 12, size.height - 8);
+      canvas.drawRect(frame, stroke);
+      for (var x = frame.left + 8; x < frame.right; x += 8) {
+        canvas.drawLine(
+          Offset(x, frame.bottom - 8),
+          Offset(x, frame.bottom),
+          stroke,
+        );
+      }
+      return;
+    }
 
     final rect = RRect.fromRectAndRadius(
       Rect.fromLTWH(6, 4, size.width - 24, size.height - 8),
@@ -306,22 +366,28 @@ class _CartouchePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CartouchePainter oldDelegate) {
-    return oldDelegate.color != color;
+    return oldDelegate.color != color || oldDelegate.isSerekh != isSerekh;
   }
 }
 
-class _CartoucheItem {
-  const _CartoucheItem({
+class CartoucheItem {
+  const CartoucheItem({
     required this.name,
-    required this.throneName,
+    required this.kind,
+    required this.royalName,
     required this.transliteration,
     required this.hieroglyphs,
     required this.era,
+    this.note,
   });
 
   final String name;
-  final String throneName;
+  final String kind;
+  final String royalName;
   final String transliteration;
   final String hieroglyphs;
   final String era;
+  final String? note;
+
+  bool get isSerekh => kind == 'Nom d’Horus';
 }

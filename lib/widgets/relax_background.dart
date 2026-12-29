@@ -5,13 +5,24 @@ class RelaxBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return IgnorePointer(
       child: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFF3E9D2), Color(0xFFE6DBC1), Color(0xFFD4C6A2)],
+            colors: isDark
+                ? const [
+                    Color(0xFF0B1B2E),
+                    Color(0xFF10253D),
+                    Color(0xFF142B46),
+                  ]
+                : const [
+                    Color(0xFFF3E9D2),
+                    Color(0xFFE6DBC1),
+                    Color(0xFFD4C6A2),
+                  ],
           ),
         ),
       ),
