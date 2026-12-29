@@ -886,7 +886,7 @@ const pharaohTimelineData = [
 const abydosTimelineData = [
   TimelineEvent(
     date: 'Abydos n°1',
-    title: 'Menes (Meni)',
+    title: 'Ménès (Meni)',
     description: 'Début de la liste d’Abydos (Temple de Séthi Ier).',
   ),
   TimelineEvent(
@@ -911,27 +911,27 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°6',
-    title: 'Anedjib (Meribiap)',
+    title: 'Adjib (Meribiap)',
     description: 'Ire dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°7',
-    title: 'Semerkhet (Semsu)',
+    title: 'Semerkhet (Semsou)',
     description: 'Ire dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°8',
-    title: 'Qa’a (Qebeh)',
+    title: 'Qâ (Qebeh)',
     description: 'Ire dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°9',
-    title: 'Hotepsekhemwy (Bedjau)',
+    title: 'Hotepsekhemoui (Bedjaou)',
     description: 'IIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°10',
-    title: 'Nebra (Kakau)',
+    title: 'Nebrê (Kakaou)',
     description: 'IIe dynastie.',
   ),
   TimelineEvent(
@@ -941,7 +941,7 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°12',
-    title: 'Weneg (Wadjnas)',
+    title: 'Ouneg (Ouadjnas)',
     description: 'IIe dynastie.',
   ),
   TimelineEvent(
@@ -951,7 +951,7 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°14',
-    title: 'Khasekhemwy (Djadjay)',
+    title: 'Khâsekhemoui (Djadjay)',
     description: 'IIe dynastie.',
   ),
   TimelineEvent(
@@ -961,7 +961,7 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°16',
-    title: 'Djoser (Djeser-za)',
+    title: 'Djéser (Djeser-za)',
     description: 'IIIe dynastie.',
   ),
   TimelineEvent(
@@ -976,32 +976,32 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°19',
-    title: 'Huni (Neferkare)',
+    title: 'Houni (Néferkarê)',
     description: 'IIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°20',
-    title: 'Sneferu',
+    title: 'Snéfrou',
     description: 'IVe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°21',
-    title: 'Khufu',
+    title: 'Khéops',
     description: 'IVe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°22',
-    title: 'Djedefre',
+    title: 'Djédefrê',
     description: 'IVe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°23',
-    title: 'Khafre',
+    title: 'Khéphren',
     description: 'IVe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°24',
-    title: 'Menkaure',
+    title: 'Mykérinos',
     description: 'IVe dynastie.',
   ),
   TimelineEvent(
@@ -1011,102 +1011,102 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°26',
-    title: 'Userkaf',
+    title: 'Ouserkaf',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°27',
-    title: 'Sahure',
+    title: 'Sahourê',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°28',
-    title: 'Neferirkare Kakai',
+    title: 'Néferirkarê Kakaï',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°29',
-    title: 'Neferefre',
+    title: 'Néferefrê',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°30',
-    title: 'Nyuserre',
+    title: 'Niouserrê',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°31',
-    title: 'Menkauhor',
+    title: 'Menkaouhor',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°32',
-    title: 'Djedkare',
+    title: 'Djedkarê',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°33',
-    title: 'Unas',
+    title: 'Ounas',
     description: 'Ve dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°34',
-    title: 'Teti',
+    title: 'Téti',
     description: 'VIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°35',
-    title: 'Userkare',
+    title: 'Ouserkarê',
     description: 'VIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°36',
-    title: 'Pepi I Meryre',
+    title: 'Pépi Ier (Meryrê)',
     description: 'VIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°37',
-    title: 'Merenre I',
+    title: 'Mérenrê Ier',
     description: 'VIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°38',
-    title: 'Pepi II Neferkare',
+    title: 'Pépi II (Néferkarê)',
     description: 'VIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°39',
-    title: 'Merenre II Nemtyemsaf',
+    title: 'Mérenrê II (Nemtyemsaf)',
     description: 'VIe dynastie (fin).',
   ),
   TimelineEvent(
     date: 'Abydos n°40',
-    title: 'Netjerkare Siptah',
+    title: 'Netjerkarê Siptah',
     description: 'Transition vers VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°41',
-    title: 'Menkare',
+    title: 'Menkarê',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°42',
-    title: 'Neferkare II',
+    title: 'Néferkarê II',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°43',
-    title: 'Neferkare Neby',
+    title: 'Néferkarê Neby',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°44',
-    title: 'Djedkare Shemai',
+    title: 'Djedkarê Shemaï',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°45',
-    title: 'Neferkare Khendu',
+    title: 'Néferkarê Khendou',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
@@ -1116,137 +1116,137 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°47',
-    title: 'Neferkamin (Sneferka)',
+    title: 'Néferkamin (Snéferka)',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°48',
-    title: 'Nikare',
+    title: 'Nikarê',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°49',
-    title: 'Neferkare Tereru',
+    title: 'Néferkarê Tererou',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°50',
-    title: 'Neferkahor',
+    title: 'Néferkahor',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°51',
-    title: 'Neferkare Pepiseneb',
+    title: 'Néferkarê Pépiseneb',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°52',
-    title: 'Neferkamin Anu',
+    title: 'Néferkamin Anou',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°53',
-    title: 'Qakare Ibi',
+    title: 'Qakarê Ibi',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°54',
-    title: 'Neferkaure',
+    title: 'Néferkaourê',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°55',
-    title: 'Neferkauhor',
+    title: 'Néferkaouhor',
     description: 'VIIe/VIIIe dynasties.',
   ),
   TimelineEvent(
     date: 'Abydos n°56',
-    title: 'Neferirkare',
+    title: 'Néferirkarê',
     description: 'VIIe/VIIIe dynasties (fin de série fragmentaire).',
   ),
   TimelineEvent(
     date: 'Abydos n°57',
-    title: 'Mentouhotep II (Nebhepetre)',
+    title: 'Montouhotep II (Nebhépetrê)',
     description: 'XIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°58',
-    title: 'Mentouhotep III (Sankhkare)',
+    title: 'Montouhotep III (Sânkhkarê)',
     description: 'XIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°59',
-    title: 'Amenemhat I (Sehetepibre)',
+    title: 'Amenemhat Ier (Séhétepibrê)',
     description: 'XIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°60',
-    title: 'Senusret I (Kheperkare)',
+    title: 'Sésostris Ier (Khéperkarê)',
     description: 'XIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°61',
-    title: 'Amenemhat II (Nubkaure)',
+    title: 'Amenemhat II (Noubkaourê)',
     description: 'XIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°62',
-    title: 'Senusret II (Khakheperre)',
+    title: 'Sésostris II (Khâkhéperrê)',
     description: 'XIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°63',
-    title: 'Senusret III (Khakaure)',
+    title: 'Sésostris III (Khakaourê)',
     description: 'XIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°64',
-    title: 'Amenemhat III (Nimaatre)',
+    title: 'Amenemhat III (Nimaâtrê)',
     description: 'XIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°65',
-    title: 'Amenemhat IV (Maakherure)',
+    title: 'Amenemhat IV (Maâkhérourê)',
     description: 'XIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°66',
-    title: 'Ahmose I (Nebpehtire)',
+    title: 'Ahmôsis Ier (Nebpehtyrê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°67',
-    title: 'Amenhotep I (Djeserkare)',
+    title: 'Amenhotep Ier (Djéserkarê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°68',
-    title: 'Thutmose I (Aakheperkare)',
+    title: 'Thoutmôsis Ier (Âakhéperkarê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°69',
-    title: 'Thutmose II (Aakheperenre)',
+    title: 'Thoutmôsis II (Âakhéperenrê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°70',
-    title: 'Thutmose III (Menkheperre)',
+    title: 'Thoutmôsis III (Menkhéperrê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°71',
-    title: 'Amenhotep II (Aakheperure)',
+    title: 'Amenhotep II (Âakhéperourê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°72',
-    title: 'Thutmose IV (Menkheperure)',
+    title: 'Thoutmôsis IV (Menkhéperourê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°73',
-    title: 'Amenhotep III (Nebmaatre)',
+    title: 'Amenhotep III (Nebmaâtrê)',
     description: 'XVIIIe dynastie.',
   ),
   TimelineEvent(
@@ -1256,12 +1256,12 @@ const abydosTimelineData = [
   ),
   TimelineEvent(
     date: 'Abydos n°75',
-    title: 'Ramesses I (Menpehtire)',
+    title: 'Ramsès Ier (Menpehtyrê)',
     description: 'Début XIXe dynastie.',
   ),
   TimelineEvent(
     date: 'Abydos n°76',
-    title: 'Seti I (Menmaatre)',
+    title: 'Séthi Ier (Menmaâtrê)',
     description: 'Roi commanditaire de la liste d’Abydos.',
   ),
 ];

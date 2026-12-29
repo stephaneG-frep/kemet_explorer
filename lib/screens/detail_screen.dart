@@ -127,7 +127,7 @@ class DetailScreen extends StatelessWidget {
           const SizedBox(height: 10),
           _LearningCard(
             title: 'À retenir',
-            text: "$title est un repere cle pour comprendre l'Egypte antique.",
+            text: '$title est un repère clé pour comprendre l’Égypte antique.',
             icon: Icons.bookmark_added_outlined,
           ),
           if (extraLines.length > 1) ...[
