@@ -58,7 +58,7 @@ const pharaohsData = [
       'Projet pyramidal inachevé à Saqqarah.',
       'Règne important pour la transition post-Djéser.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_sekhmket.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Sekhemkhet',
   ),
   Pharaoh(
@@ -133,7 +133,7 @@ const pharaohsData = [
       'Fait ériger la troisième grande pyramide de Gizeh.',
       'Connu par plusieurs triades sculptées remarquables.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_menkaure.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Menkaure',
   ),
   Pharaoh(
@@ -163,7 +163,7 @@ const pharaohsData = [
       'Rôle politique et diplomatique important à la cour.',
       'Mère d’Akhenaton selon la tradition historique dominante.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_tiyi.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Tiye',
   ),
   Pharaoh(
@@ -208,7 +208,7 @@ const pharaohsData = [
       'Associée au culte d’Aton et aux transformations religieuses.',
       'Son buste est l’une des œuvres les plus célèbres de l’Antiquité.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_nefertiti.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Nefertiti',
   ),
   Pharaoh(
@@ -238,7 +238,7 @@ const pharaohsData = [
       'Poursuit les politiques de Pépi Ier.',
       'Maintient les expéditions et les contacts avec la Nubie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_merenre1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Merenre_Nemtyemsaf_I',
   ),
   Pharaoh(
@@ -268,7 +268,7 @@ const pharaohsData = [
       'Réunifie l’Égypte après la Première Période intermédiaire.',
       'Souvent vu comme le fondateur du Moyen Empire.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_mentouhotep2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Mentuhotep_II',
   ),
   Pharaoh(
@@ -283,7 +283,7 @@ const pharaohsData = [
       'Recentre le pouvoir royal et l’administration.',
       'Ouvre une période de stabilité politique.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_amenemhat1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amenemhat_I',
   ),
   Pharaoh(
@@ -298,7 +298,7 @@ const pharaohsData = [
       'Renforce l’État et les grands centres cultuels.',
       'Poursuit l’expansion vers la Nubie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_senousret1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Senusret_I',
   ),
   Pharaoh(
@@ -313,7 +313,7 @@ const pharaohsData = [
       'Consolide fortement la frontière nubienne.',
       'Réformes marquantes de l’organisation territoriale.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_senousret3.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Senusret_III',
   ),
   Pharaoh(
@@ -328,7 +328,7 @@ const pharaohsData = [
       'Figure féminine majeure de la fin du Moyen Empire.',
       'Son règne marque une transition dynastique importante.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_sobekneferou.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Sobekneferu',
   ),
   Pharaoh(
@@ -343,7 +343,7 @@ const pharaohsData = [
       'Chasse les Hyksôs et réunifie le pays.',
       'Ouvre la période du Nouvel Empire.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ahmosis1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ahmose_I',
   ),
   Pharaoh(
@@ -358,7 +358,7 @@ const pharaohsData = [
       'Période de richesse, diplomatie et grands chantiers.',
       'Fait ériger de nombreux monuments prestigieux.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_amenhotep3.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amenhotep_III',
   ),
   Pharaoh(
@@ -403,7 +403,7 @@ const pharaohsData = [
       'Fils et successeur de Ramsès II.',
       'Connu pour la stèle mentionnant Israël.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_meneptah.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Merneptah',
   ),
   Pharaoh(
@@ -418,7 +418,7 @@ const pharaohsData = [
       'Tombeau remarquable dans la Vallée des Reines.',
       'Associée à la diplomatie et au prestige de la cour ramesside.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_nefertari.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Nefertari',
   ),
   Pharaoh(
@@ -463,7 +463,7 @@ const pharaohsData = [
       'Roi d’origine libyenne installé sur le trône d’Égypte.',
       'Connu dans des sources levantines sous le nom de Shishak.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_sheshonq1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Shoshenq_I',
   ),
   Pharaoh(
@@ -478,7 +478,7 @@ const pharaohsData = [
       'Restaure plusieurs sanctuaires majeurs.',
       'Figure centrale de la dynastie nubienne en Égypte.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_taharqa.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Taharqa',
   ),
   Pharaoh(
@@ -493,7 +493,7 @@ const pharaohsData = [
       'Dernière grande figure féminine de la dynastie ramesside ancienne.',
       'Son règne s’inscrit dans un contexte politique instable.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_taousert.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Twosret',
   ),
   Pharaoh(
@@ -538,7 +538,7 @@ const pharaohsData = [
       'Successeur d’Alexandre dans la vallée du Nil.',
       'Pose les bases du royaume ptolémaïque.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_I_Soter',
   ),
   Pharaoh(
@@ -583,7 +583,7 @@ const pharaohsData = [
       'Succède à Mykérinos.',
       'Connu pour son tombeau mastaba monumental à Saqqarah.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_shepseskaf.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Shepseskaf',
   ),
   Pharaoh(
@@ -598,7 +598,7 @@ const pharaohsData = [
       'Premières attestations célèbres des Textes des pyramides.',
       'Règne charnière entre Ve et VIe dynasties.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ounas.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Unas',
   ),
   Pharaoh(
@@ -613,7 +613,7 @@ const pharaohsData = [
       'Période de prospérité économique et d’aménagement du Fayoum.',
       'Figure majeure de l’apogée du Moyen Empire.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_amenemhat3.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amenemhat_III',
   ),
   Pharaoh(
@@ -628,7 +628,7 @@ const pharaohsData = [
       'Consolide l’œuvre d’Ahmôsis Ier.',
       'Associé aux débuts de la nécropole thébaine royale.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_amenhotep1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amenhotep_I',
   ),
   Pharaoh(
@@ -643,7 +643,7 @@ const pharaohsData = [
       'Étend l’influence égyptienne vers le Proche-Orient.',
       'Lance une dynamique impériale reprise par ses successeurs.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_thoutmosis1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Thutmose_I',
   ),
   Pharaoh(
@@ -658,7 +658,7 @@ const pharaohsData = [
       'Époux d’Hatchepsout.',
       'Règne court dans un contexte de continuité dynastique.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_thoutmosis2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Thutmose_II',
   ),
   Pharaoh(
@@ -673,7 +673,7 @@ const pharaohsData = [
       'Réorganise l’État après la période amarnienne.',
       'Prépare la transition vers la XIXe dynastie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_horemheb.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Horemheb',
   ),
   Pharaoh(
@@ -688,7 +688,7 @@ const pharaohsData = [
       'Ancien général devenu pharaon.',
       'Ouvre la dynastie ramesside.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ramses1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ramesses_I',
   ),
   Pharaoh(
@@ -703,7 +703,7 @@ const pharaohsData = [
       'Période de tensions de succession.',
       'Fait partie de la phase tardive de la XIXe dynastie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_seti2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Seti_II',
   ),
   Pharaoh(
@@ -718,7 +718,7 @@ const pharaohsData = [
       'Souverain d’une phase politique instable.',
       'Son règne précède celui de Taousert.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_siptah.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Siptah',
   ),
   Pharaoh(
@@ -733,7 +733,7 @@ const pharaohsData = [
       'Lance de grandes expéditions de carrières.',
       'Poursuit les traditions monumentales ramessides.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ramses4.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ramesses_IV',
   ),
   Pharaoh(
@@ -748,7 +748,7 @@ const pharaohsData = [
       'Continue les usages royaux tardifs de la période.',
       'Son tombeau est l’un des plus visités de la Vallée des Rois.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ramses6.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ramesses_VI',
   ),
   Pharaoh(
@@ -763,7 +763,7 @@ const pharaohsData = [
       'Fait édifier et restaurer plusieurs monuments.',
       'Règne important de la dynastie bubastite.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_osorkon2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Osorkon_II',
   ),
   Pharaoh(
@@ -778,7 +778,7 @@ const pharaohsData = [
       'Associe son nom à des projets nautiques majeurs.',
       'Intervient dans les affaires du Levant.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_nekaw2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Necho_II',
   ),
   Pharaoh(
@@ -793,7 +793,7 @@ const pharaohsData = [
       'Période de prospérité et de contacts renforcés avec le monde grec.',
       'Dernier grand roi saïte avant la conquête perse.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ahmosis2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amasis_II',
   ),
   Pharaoh(
@@ -808,7 +808,7 @@ const pharaohsData = [
       'Âge d’or culturel d’Alexandrie.',
       'Développement des institutions savantes et religieuses lagides.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_II_Philadelphus',
   ),
   Pharaoh(
@@ -823,7 +823,7 @@ const pharaohsData = [
       'Période d’expansion militaire lagide.',
       'Soutient activement les grands sanctuaires égyptiens.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee3.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_III_Euergetes',
   ),
   Pharaoh(
@@ -838,7 +838,7 @@ const pharaohsData = [
       'Associé au décret de Memphis gravé sur la pierre de Rosette.',
       'Règne marqué par des tensions externes et internes.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee5.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_V_Epiphanes',
   ),
   Pharaoh(
@@ -853,7 +853,7 @@ const pharaohsData = [
       'Affermit la puissance de Thèbes avant la réunification.',
       'Figure clé de la montée de la XIe dynastie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_intef2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Intef_II',
   ),
   Pharaoh(
@@ -868,7 +868,7 @@ const pharaohsData = [
       'Père de Montouhotep II.',
       'Contribue à préparer la réunification de l’Égypte.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_intef3.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Intef_III',
   ),
   Pharaoh(
@@ -883,7 +883,7 @@ const pharaohsData = [
       'Lutte décisive contre les Hyksôs.',
       'Prépare la victoire finale d’Ahmôsis Ier.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_kamose.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Kamose',
   ),
   Pharaoh(
@@ -898,7 +898,7 @@ const pharaohsData = [
       'Succède à Toutânkhamon.',
       'Période de transition avant Horemheb.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ai.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ay',
   ),
   Pharaoh(
@@ -913,7 +913,7 @@ const pharaohsData = [
       'Période de difficultés économiques croissantes.',
       'Règne du déclin progressif du pouvoir ramesside.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ramses7.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ramesses_VII',
   ),
   Pharaoh(
@@ -928,7 +928,7 @@ const pharaohsData = [
       'Connu pour des archives judiciaires sur les pillages de tombes.',
       'Souverain d’une période de fortes tensions internes.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ramses9.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ramesses_IX',
   ),
   Pharaoh(
@@ -943,7 +943,7 @@ const pharaohsData = [
       'Installe son pouvoir dans le Delta.',
       'Ouvre la période des dynasties tanites.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_smendes.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Smendes',
   ),
   Pharaoh(
@@ -958,7 +958,7 @@ const pharaohsData = [
       'Connu pour son tombeau presque intact à Tanis.',
       'Règne marquant du nord de l’Égypte.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_psousennes1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Psusennes_I',
   ),
   Pharaoh(
@@ -973,7 +973,7 @@ const pharaohsData = [
       'Fait face à des rivalités régionales en Haute Égypte.',
       'Période de fragmentation politique.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_takelot2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Takelot_II',
   ),
   Pharaoh(
@@ -988,7 +988,7 @@ const pharaohsData = [
       'Initie la conquête nubienne de l’Égypte.',
       'Connu pour sa grande stèle triomphale.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_piy.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Piye',
   ),
   Pharaoh(
@@ -1003,7 +1003,7 @@ const pharaohsData = [
       'Consolide la domination nubienne sur l’Égypte.',
       'Associé à la transmission de traditions religieuses memphites.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_shabaka.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Shabaka',
   ),
   Pharaoh(
@@ -1018,7 +1018,7 @@ const pharaohsData = [
       'S’inscrit dans la continuité culturelle koushite-égyptienne.',
       'Roi important de la mémoire post-XXVe dynastie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_aspelta.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Aspelta',
   ),
   Pharaoh(
@@ -1033,7 +1033,7 @@ const pharaohsData = [
       'Conquiert l’Égypte pour l’empire perse.',
       'Débute la XXVIIe dynastie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_cambyse2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Cambyses_II',
   ),
   Pharaoh(
@@ -1048,7 +1048,7 @@ const pharaohsData = [
       'Met en place des réformes administratives et fiscales.',
       'Encourage aussi des travaux monumentaux en Égypte.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_darius1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Darius_the_Great',
   ),
   Pharaoh(
@@ -1063,7 +1063,7 @@ const pharaohsData = [
       'Rétablit la domination perse après les dynasties indigènes tardives.',
       'Période précédant la conquête macédonienne.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_artaxerxes3.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Artaxerxes_III',
   ),
   Pharaoh(
@@ -1078,7 +1078,7 @@ const pharaohsData = [
       'Renforce l’indépendance égyptienne face aux Perses.',
       'Important programme religieux et monumental.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_nectanebo1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Nectanebo_I',
   ),
   Pharaoh(
@@ -1108,7 +1108,7 @@ const pharaohsData = [
       'Dernier souverain autochtone avant le retour perse.',
       'Figure symbolique de la fin des dynasties nationales.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_nectanebo2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Nectanebo_II',
   ),
   Pharaoh(
@@ -1123,7 +1123,7 @@ const pharaohsData = [
       'Active au IIIe siècle av. J.-C.',
       'Figure royale et cultuelle importante de l’époque lagide.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_berenice2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Berenice_II_of_Egypt',
   ),
   Pharaoh(
@@ -1138,7 +1138,7 @@ const pharaohsData = [
       'Rôle politique et religieux majeur au IIIe siècle av. J.-C.',
       'Divinisée dans le culte dynastique lagide.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_arsinoe2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Arsinoe_II',
   ),
   Pharaoh(
@@ -1153,7 +1153,7 @@ const pharaohsData = [
       'Co-règne complexe avec Cléopâtre II et Ptolémée VIII.',
       'Période de rivalités dynastiques marquées.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee6.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_VI_Philometor',
   ),
   Pharaoh(
@@ -1168,7 +1168,7 @@ const pharaohsData = [
       'Connu pour des conflits dynastiques intenses.',
       'Règne important de la période lagide tardive.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee8.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_VIII_Phycon',
   ),
   Pharaoh(
@@ -1183,7 +1183,7 @@ const pharaohsData = [
       'Joue un rôle central dans les conflits familiaux lagides.',
       'Figure politique majeure d’Alexandrie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_cleopatre2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Cleopatra_II_of_Egypt',
   ),
   Pharaoh(
@@ -1198,7 +1198,7 @@ const pharaohsData = [
       'Exerce un pouvoir fort au cœur de la dynastie.',
       'Participe à plusieurs co-règnes successifs.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_cleopatre3.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Cleopatra_III_of_Egypt',
   ),
   Pharaoh(
@@ -1213,7 +1213,7 @@ const pharaohsData = [
       'Père de Cléopâtre VII.',
       'Dépendance diplomatique accrue envers Rome.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee12.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_XII_Auletes',
   ),
   Pharaoh(
@@ -1228,7 +1228,7 @@ const pharaohsData = [
       'Souverain attesté par des inscriptions royales anciennes.',
       'Participe à la consolidation de l’État dynastique primitif.',
     ],
-    imagePath: 'assets/images/semerkhet.jpeg',
+    imagePath: 'assets/images/pharaon_semerkhet.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Semerkhet',
   ),
   Pharaoh(
@@ -1243,7 +1243,7 @@ const pharaohsData = [
       'Connu par plusieurs inscriptions administratives.',
       'Figure importante des dynasties archaïques.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_nynetjer.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Nynetjer',
   ),
   Pharaoh(
@@ -1258,7 +1258,7 @@ const pharaohsData = [
       'Souvent lié au rétablissement de l’unité du royaume.',
       'Prépare le contexte de la IIIe dynastie.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_khasekhemwy.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Khasekhemwy',
   ),
   Pharaoh(
@@ -1273,7 +1273,7 @@ const pharaohsData = [
       'Connu pour ses reliefs et expéditions maritimes.',
       'Important pour l’essor des cultes solaires.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_sahure.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Sahure',
   ),
   Pharaoh(
@@ -1288,7 +1288,7 @@ const pharaohsData = [
       'Développe l’administration royale.',
       'Figure importante de la dynastie des cultes de Rê.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_neferirkare.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Neferirkare_Kakai',
   ),
   Pharaoh(
@@ -1303,7 +1303,7 @@ const pharaohsData = [
       'Consolide les réseaux diplomatiques et commerciaux.',
       'Poursuit la stabilité institutionnelle du Moyen Empire.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_amenemhat2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amenemhat_II',
   ),
   Pharaoh(
@@ -1318,7 +1318,7 @@ const pharaohsData = [
       'Associé à l’aménagement du Fayoum.',
       'Période de continuité administrative et agricole.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_senousret2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Senusret_II',
   ),
   Pharaoh(
@@ -1333,7 +1333,7 @@ const pharaohsData = [
       'Souverain marquant de la XIIIe dynastie.',
       'Montre la persistance d’un pouvoir royal malgré la fragmentation.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_neferhotep1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Neferhotep_I',
   ),
   Pharaoh(
@@ -1348,7 +1348,7 @@ const pharaohsData = [
       'Poursuit la politique impériale au Levant.',
       'Connu pour son image de roi guerrier.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_amenhotep2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amenhotep_II',
   ),
   Pharaoh(
@@ -1363,7 +1363,7 @@ const pharaohsData = [
       'Connu pour la “stèle du songe” du Sphinx.',
       'Maintient les équilibres diplomatiques du Nouvel Empire.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_thoutmosis4.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Thutmose_IV',
   ),
   Pharaoh(
@@ -1378,7 +1378,7 @@ const pharaohsData = [
       'Marque la transition vers la XXIIe dynastie.',
       'Figure de charnière politique du premier millénaire av. J.-C.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_psousennes2.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Psusennes_II',
   ),
   Pharaoh(
@@ -1393,7 +1393,7 @@ const pharaohsData = [
       'Dirige la brève XXVIIIe dynastie indépendante.',
       'Symbolise le retour temporaire d’un pouvoir indigène.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_amyrtaeus.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amyrtaeus',
   ),
   Pharaoh(
@@ -1408,7 +1408,7 @@ const pharaohsData = [
       'Période de tensions politiques internes.',
       'Règne charnière du déclin progressif lagide.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/pharaon_ptolemee4.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Ptolemy_IV_Philopator',
   ),
 ];
