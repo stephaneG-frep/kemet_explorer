@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../services/chat_config_repository.dart';
 import '../services/chatbot_service.dart';
-import '../services/local_storage_service.dart';
+import 'chatbot_settings_screen.dart';
 
 class ChatbotScreen extends StatefulWidget {
   const ChatbotScreen({super.key});
@@ -11,36 +12,32 @@ class ChatbotScreen extends StatefulWidget {
 }
 
 class _ChatMessage {
-  const _ChatMessage({required this.text, required this.isUser});
+  const _ChatMessage({
+    required this.text,
+    this.isUser = false,
+    this.isError = false,
+  });
 
   final String text;
   final bool isUser;
+  final bool isError;
 }
 
 class _ChatbotScreenState extends State<ChatbotScreen> {
   final service = ChatbotService();
-  final storage = LocalStorageService();
+  final repository = ChatConfigRepository();
   final controller = TextEditingController();
-  final apiKeyController = TextEditingController();
-  final modelController = TextEditingController();
-  final endpointController = TextEditingController();
   final scrollController = ScrollController();
   final messages = <_ChatMessage>[
     const _ChatMessage(
       text:
-          'Bienvenue sur le guide Kemet. Choisis un fournisseur puis pose une question.',
-      isUser: false,
+          'Bienvenue sur le guide Kemet. Pose une question, ou ouvre les réglages pour choisir un fournisseur.',
     ),
   ];
   ChatProvider provider = ChatProvider.local;
-  final Map<ChatProvider, ChatProviderConfig> configs = {
-    for (final p in ChatProvider.values) p: const ChatProviderConfig(),
-  };
+  Map<ChatProvider, ChatProviderConfig> configs = {};
   bool sending = false;
   bool loadingConfig = true;
-
-  String _providerLabel(ChatProvider p) =>
-      p == ChatProvider.local ? 'Local (hors ligne)' : service.providerName(p);
 
   @override
   void initState() {
@@ -49,58 +46,32 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   }
 
   Future<void> _loadConfig() async {
-    final savedProvider = await storage.loadChatProvider();
-    final rawConfigs = await storage.loadChatProviderConfigs();
-
-    ChatProvider selected = provider;
-    if (savedProvider != null) {
-      for (final p in ChatProvider.values) {
-        if (p.name == savedProvider) selected = p;
-      }
-    }
-
-    for (final p in ChatProvider.values) {
-      final map = rawConfigs[p.name];
-      if (map != null) {
-        configs[p] = ChatProviderConfig.fromMap(map);
-      } else {
-        configs[p] = ChatProviderConfig(
-          model: service.defaultModel(p),
-          endpoint: service.defaultEndpoint(p),
-        );
-      }
-    }
-
+    final (savedProvider, savedConfigs) = await repository.load();
     if (!mounted) return;
     setState(() {
-      provider = selected;
-      _bindProviderFields();
+      provider = savedProvider;
+      configs = savedConfigs;
       loadingConfig = false;
     });
   }
 
-  void _bindProviderFields() {
-    final c = configs[provider] ?? const ChatProviderConfig();
-    apiKeyController.text = c.apiKey;
-    modelController.text = c.model.isEmpty
-        ? service.defaultModel(provider)
-        : c.model;
-    endpointController.text = c.endpoint.isEmpty
-        ? service.defaultEndpoint(provider)
-        : c.endpoint;
-  }
-
-  Future<void> _saveCurrentProviderConfig() async {
-    final current = ChatProviderConfig(
-      apiKey: apiKeyController.text.trim(),
-      model: modelController.text.trim(),
-      endpoint: endpointController.text.trim(),
+  void _openSettings() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ChatbotSettingsScreen(
+          repository: repository,
+          provider: provider,
+          configs: configs,
+          onSaved: (newProvider, newConfigs) {
+            if (!mounted) return;
+            setState(() {
+              provider = newProvider;
+              configs = newConfigs;
+            });
+          },
+        ),
+      ),
     );
-    configs[provider] = current;
-    await storage.saveChatProvider(provider.name);
-    final map = <String, Map<String, String>>{};
-    configs.forEach((p, cfg) => map[p.name] = cfg.toMap());
-    await storage.saveChatProviderConfigs(map);
   }
 
   Future<void> _send() async {
@@ -113,22 +84,33 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
       controller.clear();
     });
 
-    await _saveCurrentProviderConfig();
-    final answer = await service.reply(
-      provider: provider,
-      message: text,
-      config: configs[provider] ?? const ChatProviderConfig(),
-    );
+    _ChatMessage answer;
+    try {
+      answer = _ChatMessage(
+        text: await service.reply(
+          provider: provider,
+          message: text,
+          config: configs[provider] ?? const ChatProviderConfig(),
+        ),
+      );
+    } on ChatbotException catch (e) {
+      answer = _ChatMessage(text: e.message, isError: true);
+    } catch (_) {
+      answer = const _ChatMessage(
+        text: 'Erreur inattendue. Vérifie les réglages du chatbot.',
+        isError: true,
+      );
+    }
     if (!mounted) return;
     setState(() {
-      messages.add(_ChatMessage(text: answer, isUser: false));
+      messages.add(answer);
       sending = false;
     });
 
     await Future<void>.delayed(const Duration(milliseconds: 60));
-    if (!scrollController.hasClients) return;
+    if (!mounted || !scrollController.hasClients) return;
     scrollController.animateTo(
-      scrollController.position.maxScrollExtent + 120,
+      scrollController.position.maxScrollExtent,
       duration: const Duration(milliseconds: 240),
       curve: Curves.easeOut,
     );
@@ -137,9 +119,6 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   @override
   void dispose() {
     controller.dispose();
-    apiKeyController.dispose();
-    modelController.dispose();
-    endpointController.dispose();
     scrollController.dispose();
     super.dispose();
   }
@@ -148,91 +127,20 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      appBar: AppBar(title: const Text('Kemet Explorer • Chatbot')),
+      appBar: AppBar(
+        title: Text('Chatbot • ${service.providerName(provider)}'),
+        actions: [
+          IconButton(
+            onPressed: loadingConfig || sending ? null : _openSettings,
+            tooltip: 'Réglages du chatbot',
+            icon: const Icon(Icons.settings_rounded),
+          ),
+        ],
+      ),
       body: loadingConfig
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                  child: DropdownButtonFormField<ChatProvider>(
-                    initialValue: provider,
-                    decoration: const InputDecoration(
-                      labelText: 'Fournisseur',
-                      prefixIcon: Icon(Icons.hub_rounded),
-                    ),
-                    items: ChatProvider.values
-                        .map(
-                          (p) => DropdownMenuItem(
-                            value: p,
-                            child: Text(_providerLabel(p)),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (value) {
-                      if (value == null) return;
-                      setState(() {
-                        provider = value;
-                        _bindProviderFields();
-                      });
-                      _saveCurrentProviderConfig();
-                    },
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        children: [
-                          TextField(
-                            controller: apiKeyController,
-                            decoration: const InputDecoration(
-                              labelText: 'Clé API',
-                              prefixIcon: Icon(Icons.key_rounded),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          TextField(
-                            controller: modelController,
-                            decoration: const InputDecoration(
-                              labelText: 'Modèle',
-                              prefixIcon: Icon(Icons.memory_rounded),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          TextField(
-                            controller: endpointController,
-                            decoration: const InputDecoration(
-                              labelText: 'Endpoint',
-                              prefixIcon: Icon(Icons.link_rounded),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: FilledButton.icon(
-                              onPressed: () async {
-                                await _saveCurrentProviderConfig();
-                                if (!context.mounted) return;
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text(
-                                      'Configuration chatbot sauvegardée.',
-                                    ),
-                                  ),
-                                );
-                              },
-                              icon: const Icon(Icons.save_rounded),
-                              label: const Text('Enregistrer'),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
                 Expanded(
                   child: ListView.builder(
                     controller: scrollController,
@@ -243,14 +151,18 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                       final align = m.isUser
                           ? Alignment.centerRight
                           : Alignment.centerLeft;
-                      final bg = m.isUser
+                      final bg = m.isError
+                          ? Theme.of(context).colorScheme.errorContainer
+                          : m.isUser
                           ? Theme.of(context).colorScheme.primary
                           : (isDark
                                 ? Theme.of(
                                     context,
                                   ).colorScheme.surfaceContainerHigh
                                 : Colors.white);
-                      final fg = m.isUser
+                      final fg = m.isError
+                          ? Theme.of(context).colorScheme.onErrorContainer
+                          : m.isUser
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).colorScheme.onSurface;
                       return Align(

@@ -60,7 +60,7 @@ class _FuneralRitesScreenState extends State<FuneralRitesScreen> {
                           subtitle: rite.period,
                           description: rite.description,
                           extraLines: rite.keyPoints,
-                          imagePath: 'assets/images/kemet_1.png',
+                          imagePath: 'assets/images/kemet_1.webp',
                         ),
                       ),
                     ),

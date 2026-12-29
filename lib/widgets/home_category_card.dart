@@ -28,8 +28,11 @@ class HomeCategoryCard extends StatelessWidget {
 
     final cardContent = LayoutBuilder(
       builder: (context, constraints) {
-        final compact = constraints.maxHeight < 118;
-        final ultraCompact = constraints.maxHeight < 102;
+        // Un texte agrandi prend plus de hauteur: on passe plus tôt en compact.
+        final textScaler = MediaQuery.textScalerOf(context);
+        final extraHeight = (textScaler.scale(16) - 16).clamp(0.0, 100.0);
+        final compact = constraints.maxHeight < 118 + extraHeight * 2.3;
+        final ultraCompact = constraints.maxHeight < 102 + extraHeight;
         final iconRadius = compact ? 16.0 : 22.0;
         final gap = compact ? 6.0 : 10.0;
         final textPaddingV = compact ? 4.0 : 6.0;

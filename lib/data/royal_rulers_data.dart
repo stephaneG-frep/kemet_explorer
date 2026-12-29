@@ -13,52 +13,52 @@ const royalRulersData = [
   ),
   RoyalRuler(
     name: 'Djer',
-    reign: 'c. 3000-2950 av. J.-C.',
+    reign: 'entre c. 3000 et 2890 av. J.-C.',
     period: 'Ire dynastie',
   ),
   RoyalRuler(
     name: 'Djet',
-    reign: 'c. 2950-2900 av. J.-C.',
+    reign: 'entre c. 3000 et 2890 av. J.-C.',
     period: 'Ire dynastie',
   ),
   RoyalRuler(
     name: 'Den',
-    reign: 'c. 2900-2850 av. J.-C.',
+    reign: 'entre c. 3000 et 2890 av. J.-C.',
     period: 'Ire dynastie',
   ),
   RoyalRuler(
     name: 'Anedjib',
-    reign: 'c. 2850-2800 av. J.-C.',
+    reign: 'entre c. 3000 et 2890 av. J.-C.',
     period: 'Ire dynastie',
   ),
   RoyalRuler(
     name: 'Semerkhet',
-    reign: 'c. 2800-2770 av. J.-C.',
+    reign: 'entre c. 3000 et 2890 av. J.-C.',
     period: 'Ire dynastie',
   ),
   RoyalRuler(
     name: 'Qa’a',
-    reign: 'c. 2770-2740 av. J.-C.',
+    reign: 'entre c. 3000 et 2890 av. J.-C.',
     period: 'Ire dynastie',
   ),
   RoyalRuler(
     name: 'Hotepsekhemouy',
-    reign: 'c. 2740-2710 av. J.-C.',
+    reign: 'entre c. 2890 et 2686 av. J.-C.',
     period: 'IIe dynastie',
   ),
   RoyalRuler(
     name: 'Nebra',
-    reign: 'c. 2710-2670 av. J.-C.',
+    reign: 'entre c. 2890 et 2686 av. J.-C.',
     period: 'IIe dynastie',
   ),
   RoyalRuler(
     name: 'Nynetjer',
-    reign: 'c. 2670-2610 av. J.-C.',
+    reign: 'entre c. 2890 et 2686 av. J.-C.',
     period: 'IIe dynastie',
   ),
   RoyalRuler(
     name: 'Khâsekhemoui',
-    reign: 'c. 2610-2580 av. J.-C.',
+    reign: 'jusque vers 2686 av. J.-C.',
     period: 'IIe dynastie',
   ),
   RoyalRuler(
@@ -73,7 +73,7 @@ const royalRulersData = [
   ),
   RoyalRuler(
     name: 'Houni',
-    reign: 'c. 2600-2575 av. J.-C.',
+    reign: 'c. 2637-2613 av. J.-C.',
     period: 'IIIe dynastie',
   ),
   RoyalRuler(

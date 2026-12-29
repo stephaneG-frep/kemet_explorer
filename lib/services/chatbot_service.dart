@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,47 +14,36 @@ class ChatProviderConfig {
   final String apiKey;
   final String model;
   final String endpoint;
+}
 
-  ChatProviderConfig copyWith({
-    String? apiKey,
-    String? model,
-    String? endpoint,
-  }) {
-    return ChatProviderConfig(
-      apiKey: apiKey ?? this.apiKey,
-      model: model ?? this.model,
-      endpoint: endpoint ?? this.endpoint,
-    );
-  }
+/// Erreur dont le message, en français, peut être affiché tel quel.
+class ChatbotException implements Exception {
+  const ChatbotException(this.message);
 
-  Map<String, String> toMap() => {
-    'apiKey': apiKey,
-    'model': model,
-    'endpoint': endpoint,
-  };
+  final String message;
 
-  static ChatProviderConfig fromMap(Map<String, String> map) {
-    return ChatProviderConfig(
-      apiKey: map['apiKey'] ?? '',
-      model: map['model'] ?? '',
-      endpoint: map['endpoint'] ?? '',
-    );
-  }
+  @override
+  String toString() => message;
 }
 
 class ChatbotService {
+  static const _systemPrompt =
+      'Tu es un guide pédagogique de l’Égypte antique. '
+      'Réponds en français, clair et simple, en quelques phrases.';
+  static const _timeout = Duration(seconds: 90);
+
   String providerName(ChatProvider p) => switch (p) {
     ChatProvider.openai => 'OpenAI',
     ChatProvider.anthropic => 'Anthropic',
     ChatProvider.google => 'Google',
     ChatProvider.mistral => 'Mistral',
-    ChatProvider.local => 'Local',
+    ChatProvider.local => 'Local (hors ligne)',
   };
 
   String defaultModel(ChatProvider p) => switch (p) {
-    ChatProvider.openai => 'gpt-4.1-mini',
-    ChatProvider.anthropic => 'claude-3-5-sonnet-latest',
-    ChatProvider.google => 'gemini-1.5-pro',
+    ChatProvider.openai => 'gpt-6-luna',
+    ChatProvider.anthropic => 'claude-opus-5-6',
+    ChatProvider.google => 'gemini-3.8-flash',
     ChatProvider.mistral => 'mistral-large-latest',
     ChatProvider.local => 'kemet-local',
   };
@@ -67,6 +57,7 @@ class ChatbotService {
     ChatProvider.local => '',
   };
 
+  /// Lève une [ChatbotException] si le fournisseur ne peut pas répondre.
   Future<String> reply({
     required ChatProvider provider,
     required String message,
@@ -74,184 +65,152 @@ class ChatbotService {
   }) async {
     final input = message.trim();
     if (input.isEmpty) return '';
-    if (provider == ChatProvider.local || config.apiKey.trim().isEmpty) {
-      await Future<void>.delayed(const Duration(milliseconds: 260));
-      return '[${providerName(provider)}] ${_kemetReply(input.toLowerCase())}';
+    if (provider == ChatProvider.local) {
+      return _kemetReply(input.toLowerCase());
     }
 
-    try {
-      final text = await _callProvider(
-        provider: provider,
-        message: input,
-        config: config,
+    final apiKey = config.apiKey.trim();
+    if (apiKey.isEmpty) {
+      throw ChatbotException(
+        'Aucune clé API pour ${providerName(provider)}. Ajoute-la dans les '
+        'réglages, ou choisis « Local (hors ligne) ».',
       );
-      if (text.trim().isNotEmpty) {
-        return '[${providerName(provider)}] ${text.trim()}';
-      }
-    } catch (_) {
-      // fallback below
     }
-    return '[${providerName(provider)}] ${_kemetReply(input.toLowerCase())}\n\n(Mode secours local activé: vérifie clé/API/end-point.)';
-  }
-
-  Future<String> _callProvider({
-    required ChatProvider provider,
-    required String message,
-    required ChatProviderConfig config,
-  }) async {
-    return switch (provider) {
-      ChatProvider.openai => _callOpenAI(message, config),
-      ChatProvider.anthropic => _callAnthropic(message, config),
-      ChatProvider.google => _callGoogle(message, config),
-      ChatProvider.mistral => _callMistral(message, config),
-      ChatProvider.local => Future.value(_kemetReply(message.toLowerCase())),
-    };
-  }
-
-  Future<String> _callOpenAI(String message, ChatProviderConfig config) async {
+    final model = config.model.isEmpty ? defaultModel(provider) : config.model;
     final endpoint = config.endpoint.isEmpty
-        ? defaultEndpoint(ChatProvider.openai)
+        ? defaultEndpoint(provider)
         : config.endpoint;
-    final payload = {
-      'model': config.model.isEmpty
-          ? defaultModel(ChatProvider.openai)
-          : config.model,
-      'messages': [
-        {
-          'role': 'system',
-          'content':
-              'Tu es un guide pédagogique de l’Égypte antique. Réponds en français, clair et simple.',
-        },
-        {'role': 'user', 'content': message},
-      ],
-      'temperature': 0.6,
+
+    final answer = await switch (provider) {
+      ChatProvider.anthropic => _callAnthropic(input, apiKey, model, endpoint),
+      ChatProvider.google => _callGoogle(input, apiKey, model, endpoint),
+      _ => _callChatCompletions(input, apiKey, model, endpoint),
     };
-    final jsonMap = await _postJson(
+    if (answer.trim().isEmpty) {
+      throw const ChatbotException(
+        'Le modèle n’a renvoyé aucun texte. Reformule ta question.',
+      );
+    }
+    return answer.trim();
+  }
+
+  /// Format commun à OpenAI et Mistral.
+  Future<String> _callChatCompletions(
+    String message,
+    String apiKey,
+    String model,
+    String endpoint,
+  ) async {
+    final json = await _postJson(
       url: endpoint,
-      headers: {'Authorization': 'Bearer ${config.apiKey}'},
-      payload: payload,
+      headers: {'Authorization': 'Bearer $apiKey'},
+      payload: {
+        'model': model,
+        'messages': [
+          {'role': 'system', 'content': _systemPrompt},
+          {'role': 'user', 'content': message},
+        ],
+      },
     );
-    final choices = jsonMap['choices'];
-    if (choices is List && choices.isNotEmpty) {
-      final first = choices.first;
-      if (first is Map &&
-          first['message'] is Map &&
-          (first['message'] as Map)['content'] is String) {
-        return ((first['message'] as Map)['content'] as String).trim();
-      }
+    if (json case {
+      'choices': [{'message': {'content': final String text}}, ...],
+    }) {
+      return text;
     }
     return '';
   }
 
   Future<String> _callAnthropic(
     String message,
-    ChatProviderConfig config,
+    String apiKey,
+    String model,
+    String endpoint,
   ) async {
-    final endpoint = config.endpoint.isEmpty
-        ? defaultEndpoint(ChatProvider.anthropic)
-        : config.endpoint;
-    final payload = {
-      'model': config.model.isEmpty
-          ? defaultModel(ChatProvider.anthropic)
-          : config.model,
-      'max_tokens': 500,
-      'system':
-          'Tu es un guide pédagogique de l’Égypte antique. Réponds en français, clair et simple.',
-      'messages': [
-        {'role': 'user', 'content': message},
-      ],
-    };
-    final jsonMap = await _postJson(
+    // Options propres au modèle par défaut: d'autres modèles les refusent.
+    final isDefault = model == defaultModel(ChatProvider.anthropic);
+    final json = await _postJson(
       url: endpoint,
-      headers: {'x-api-key': config.apiKey, 'anthropic-version': '2023-06-01'},
-      payload: payload,
+      headers: {
+        'x-api-key': apiKey,
+        'anthropic-version': '2026-10-21',
+        if (isDefault) 'anthropic-beta': 'server-side-fallback-2026-07-01',
+      },
+      payload: {
+        'model': model,
+        'max_tokens': 16000,
+        'system': _systemPrompt,
+        'messages': [
+          {'role': 'user', 'content': message},
+        ],
+        if (isDefault) ...{
+          'output_config': {'effort': 'low'},
+          'fallbacks': 'default',
+        },
+      },
     );
-    final content = jsonMap['content'];
-    if (content is List && content.isNotEmpty) {
-      final first = content.first;
-      if (first is Map && first['text'] is String) {
-        return (first['text'] as String).trim();
-      }
+    if (json['stop_reason'] == 'refusal') {
+      throw const ChatbotException(
+        'Le modèle a refusé de répondre. Reformule ta question.',
+      );
     }
-    return '';
+    return _joinTexts(json['content'], (b) => b['type'] == 'text');
   }
 
-  Future<String> _callGoogle(String message, ChatProviderConfig config) async {
-    final model = config.model.isEmpty
-        ? defaultModel(ChatProvider.google)
-        : config.model;
-    final base = config.endpoint.isEmpty
-        ? defaultEndpoint(ChatProvider.google)
-        : config.endpoint;
-    final endpoint =
-        '$base/$model:generateContent?key=${Uri.encodeComponent(config.apiKey)}';
-    final payload = {
-      'contents': [
-        {
+  Future<String> _callGoogle(
+    String message,
+    String apiKey,
+    String model,
+    String endpoint,
+  ) async {
+    final json = await _postJson(
+      url: '$endpoint/$model:generateContent',
+      // Dans un en-tête plutôt que dans l'adresse, souvent journalisée.
+      headers: {'x-goog-api-key': apiKey},
+      payload: {
+        'systemInstruction': {
           'parts': [
-            {
-              'text':
-                  'Tu es un guide pédagogique de l’Égypte antique. Réponds en français, clair et simple.\n\nQuestion: $message',
-            },
+            {'text': _systemPrompt},
           ],
         },
-      ],
-    };
-    final jsonMap = await _postJson(
-      url: endpoint,
-      headers: const {},
-      payload: payload,
+        'contents': [
+          {
+            'role': 'user',
+            'parts': [
+              {'text': message},
+            ],
+          },
+        ],
+      },
     );
-    final candidates = jsonMap['candidates'];
-    if (candidates is List && candidates.isNotEmpty) {
-      final first = candidates.first;
-      if (first is Map &&
-          first['content'] is Map &&
-          (first['content'] as Map)['parts'] is List) {
-        final parts = (first['content'] as Map)['parts'] as List;
-        if (parts.isNotEmpty &&
-            parts.first is Map &&
-            (parts.first as Map)['text'] is String) {
-          return ((parts.first as Map)['text'] as String).trim();
-        }
-      }
+    if (json case {
+      'candidates': [{'content': {'parts': final List<dynamic> parts}}, ...],
+    }) {
+      return _joinTexts(parts, (part) => part['thought'] != true);
     }
     return '';
   }
 
-  Future<String> _callMistral(String message, ChatProviderConfig config) async {
-    final endpoint = config.endpoint.isEmpty
-        ? defaultEndpoint(ChatProvider.mistral)
-        : config.endpoint;
-    final payload = {
-      'model': config.model.isEmpty
-          ? defaultModel(ChatProvider.mistral)
-          : config.model,
-      'messages': [
-        {
-          'role': 'system',
-          'content':
-              'Tu es un guide pédagogique de l’Égypte antique. Réponds en français, clair et simple.',
-        },
-        {'role': 'user', 'content': message},
-      ],
-      'temperature': 0.6,
-    };
-    final jsonMap = await _postJson(
-      url: endpoint,
-      headers: {'Authorization': 'Bearer ${config.apiKey}'},
-      payload: payload,
-    );
-    final choices = jsonMap['choices'];
-    if (choices is List && choices.isNotEmpty) {
-      final first = choices.first;
-      if (first is Map &&
-          first['message'] is Map &&
-          (first['message'] as Map)['content'] is String) {
-        return ((first['message'] as Map)['content'] as String).trim();
-      }
+  String _joinTexts(Object? blocks, bool Function(Map<dynamic, dynamic>) keep) {
+    if (blocks is! List) return '';
+    return blocks
+        .whereType<Map<dynamic, dynamic>>()
+        .where(keep)
+        .map((b) => b['text'])
+        .whereType<String>()
+        .join();
+  }
+
+  Uri _parseEndpoint(String url) {
+    final uri = Uri.tryParse(url);
+    final isLocalhost = uri?.host == 'localhost' || uri?.host == '127.0.0.1';
+    if (uri == null ||
+        uri.host.isEmpty ||
+        !(uri.isScheme('https') || (uri.isScheme('http') && isLocalhost))) {
+      throw const ChatbotException(
+        'Adresse (endpoint) invalide: elle doit commencer par https://.',
+      );
     }
-    return '';
+    return uri;
   }
 
   Future<Map<String, dynamic>> _postJson({
@@ -259,23 +218,83 @@ class ChatbotService {
     required Map<String, String> headers,
     required Map<String, dynamic> payload,
   }) async {
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 20);
+    final uri = _parseEndpoint(url);
+    HttpClient? client;
     try {
-      final request = await client.postUrl(Uri.parse(url));
-      request.headers.contentType = ContentType.json;
-      headers.forEach(request.headers.set);
-      request.write(jsonEncode(payload));
-      final response = await request.close();
-      final body = await utf8.decodeStream(response);
-      if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw HttpException('HTTP ${response.statusCode}: $body');
-      }
+      client = HttpClient()..connectionTimeout = const Duration(seconds: 20);
+      final (status, body) = await _send(
+        client,
+        uri,
+        headers,
+        payload,
+      ).timeout(_timeout);
+      if (status < 200 || status >= 300) throw _errorFor(status, body);
       final decoded = jsonDecode(body);
-      if (decoded is Map<String, dynamic>) return decoded;
-      return <String, dynamic>{};
+      return decoded is Map<String, dynamic> ? decoded : <String, dynamic>{};
+    } on ChatbotException {
+      rethrow;
+    } on TimeoutException {
+      throw const ChatbotException(
+        'Le service met trop de temps à répondre. Réessaie plus tard.',
+      );
+    } on IOException {
+      throw const ChatbotException(
+        'Connexion impossible. Vérifie Internet et l’adresse (endpoint).',
+      );
+    } on FormatException {
+      throw const ChatbotException(
+        'Réponse illisible. Vérifie l’adresse (endpoint) et la clé API.',
+      );
+    } on UnsupportedError {
+      throw const ChatbotException(
+        'Le chatbot en ligne n’est pas disponible dans un navigateur.',
+      );
     } finally {
-      client.close(force: true);
+      client?.close(force: true);
+    }
+  }
+
+  Future<(int, String)> _send(
+    HttpClient client,
+    Uri uri,
+    Map<String, String> headers,
+    Map<String, dynamic> payload,
+  ) async {
+    final request = await client.postUrl(uri);
+    // Une redirection pourrait transmettre la clé à un autre serveur.
+    request.followRedirects = false;
+    request.headers.contentType = ContentType.json;
+    headers.forEach(request.headers.set);
+    request.add(utf8.encode(jsonEncode(payload)));
+    final response = await request.close();
+    return (response.statusCode, await utf8.decodeStream(response));
+  }
+
+  ChatbotException _errorFor(int status, String body) {
+    final reason = switch (status) {
+      401 || 403 => 'Clé API refusée. Vérifie-la dans les réglages.',
+      404 => 'Modèle ou adresse introuvable. Vérifie les réglages.',
+      429 => 'Limite d’utilisation ou crédit atteint. Réessaie plus tard.',
+      >= 500 => 'Le service est indisponible. Réessaie plus tard.',
+      _ => 'Demande refusée par le service.',
+    };
+    // Sur 401/403, le détail peut contenir une partie de la clé.
+    final detail = status == 401 || status == 403 ? '' : _errorDetail(body);
+    return ChatbotException(
+      '$reason (erreur $status)${detail.isEmpty ? '' : '\n$detail'}',
+    );
+  }
+
+  String _errorDetail(String body) {
+    try {
+      final text = switch (jsonDecode(body)) {
+        {'error': {'message': final String m}} => m,
+        {'message': final String m} => m,
+        _ => '',
+      };
+      return text.length > 200 ? '${text.substring(0, 200)}…' : text;
+    } on FormatException {
+      return '';
     }
   }
 

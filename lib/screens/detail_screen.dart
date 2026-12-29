@@ -71,12 +71,7 @@ class DetailScreen extends StatelessWidget {
               onPressed: _openSource,
               icon: const Icon(Icons.link_rounded),
             ),
-          IconButton(
-            onPressed: () => AudioNarrationService.instance.speak(
-              '$title. $subtitle. $description',
-            ),
-            icon: const Icon(Icons.volume_up_rounded),
-          ),
+          _NarrationButton(text: '$title. $subtitle. $description'),
           if (onFavoriteToggle != null)
             _FavoriteButton(
               initialValue: isFavorite,
@@ -156,6 +151,50 @@ class DetailScreen extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Lance ou arrête la lecture, et la coupe quand on quitte la fiche.
+class _NarrationButton extends StatefulWidget {
+  const _NarrationButton({required this.text});
+
+  final String text;
+
+  @override
+  State<_NarrationButton> createState() => _NarrationButtonState();
+}
+
+class _NarrationButtonState extends State<_NarrationButton> {
+  final narration = AudioNarrationService.instance;
+
+  Future<void> _start() async {
+    final available = await narration.speak(widget.text);
+    if (available || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('La lecture audio n’est pas disponible ici.'),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    narration.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: narration.speaking,
+      builder: (context, speaking, _) => IconButton(
+        onPressed: speaking ? narration.stop : _start,
+        tooltip: speaking ? 'Arrêter la lecture' : 'Écouter la fiche',
+        icon: Icon(
+          speaking ? Icons.stop_circle_rounded : Icons.volume_up_rounded,
+        ),
       ),
     );
   }
