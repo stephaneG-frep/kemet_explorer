@@ -2,8 +2,32 @@ import 'package:flutter/material.dart';
 
 import '../data/gods_data.dart';
 import '../data/global_gallery_data.dart';
+import '../models/egyptian_god.dart';
 import '../widgets/info_card.dart';
 import 'detail_screen.dart';
+
+/// Fiche partagée avec la page Favoris.
+DetailScreen buildGodDetail(
+  EgyptianGod god, {
+  required bool isFavorite,
+  required VoidCallback onFavoriteToggle,
+}) {
+  return DetailScreen(
+    title: god.name,
+    subtitle: '${god.role} • Symbole: ${god.symbol}',
+    description: god.description,
+    imagePath: god.imagePath,
+    imageSourceUrl: god.imageSourceUrl,
+    galleryImages: godsData.map((e) => e.imagePath).toList(),
+    galleryTitles: godsData.map((e) => e.name).toList(),
+    galleryIndex: godsData.indexWhere((e) => e.id == god.id),
+    globalGalleryImages: GlobalGalleryData.buildImages(),
+    globalGalleryTitles: GlobalGalleryData.buildTitles(),
+    globalGalleryIndex: GlobalGalleryData.indexForGodId(god.id),
+    isFavorite: isFavorite,
+    onFavoriteToggle: onFavoriteToggle,
+  );
+}
 
 class MythologyScreen extends StatefulWidget {
   const MythologyScreen({
@@ -82,28 +106,12 @@ class _MythologyScreenState extends State<MythologyScreen> {
                         : null,
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => DetailScreen(
-                          title: god.name,
-                          subtitle: '${god.role} • Symbole: ${god.symbol}',
-                          description: god.description,
-                          imagePath: god.imagePath,
-                          imageSourceUrl: god.imageSourceUrl,
-                          galleryImages: godsData
-                              .map((e) => e.imagePath)
-                              .toList(),
-                          galleryTitles: godsData.map((e) => e.name).toList(),
-                          galleryIndex: godsData.indexWhere(
-                            (e) => e.id == god.id,
-                          ),
-                          globalGalleryImages: GlobalGalleryData.buildImages(),
-                          globalGalleryTitles: GlobalGalleryData.buildTitles(),
-                          globalGalleryIndex: GlobalGalleryData.indexForGodId(
-                            god.id,
-                          ),
+                        builder: (_) => buildGodDetail(
+                          god,
                           isFavorite: isFav,
                           onFavoriteToggle: () async {
                             await widget.onToggleFavorite(god.id);
-                            setState(() {});
+                            if (mounted) setState(() {});
                           },
                         ),
                       ),

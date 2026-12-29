@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'dart:math';
 
 import '../data/global_gallery_data.dart';
+import '../data/gods_data.dart';
+import '../data/pharaohs_data.dart';
 import '../data/quiz_data.dart';
 import '../services/ambience_service.dart';
 import '../services/local_storage_service.dart';
 import '../widgets/home_category_card.dart';
 import '../widgets/relax_background.dart';
+import 'favorites_screen.dart';
 import 'help_guide_screen.dart';
 import 'guided_tour_screen.dart';
 import 'gallery_screen.dart';
@@ -38,6 +41,12 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final storage = LocalStorageService();
   final Set<String> favorites = <String>{};
+
+  /// Ignore les favoris dont la fiche a été retirée depuis.
+  static final _knownIds = {
+    ...godsData.map((g) => g.id),
+    ...pharaohsData.map((p) => p.id),
+  };
   bool loadingFavorites = true;
   int bestQuizScore = 0;
   String? lastSection;
@@ -62,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       favorites
         ..clear()
-        ..addAll(savedFavorites);
+        ..addAll(savedFavorites.where(_knownIds.contains));
       bestQuizScore = savedBestScore;
       lastSection = savedLast;
       ambienceOn = savedAmbience;
@@ -206,6 +215,13 @@ class _HomeScreenState extends State<HomeScreen> {
           favorites: favorites,
           onToggleFavorite: toggleFavorite,
         );
+      case 'favorites':
+        return FavoritesScreen(
+          favorites: favorites,
+          onToggleFavorite: toggleFavorite,
+        );
+      case 'quiz':
+        return QuizScreen(onQuizFinished: refreshBestScore);
       case 'history':
         return const HistoryScreen();
       case 'pharaohs':
@@ -256,8 +272,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final quizRatio = bestQuizScore / quizData.length;
-    final progress = ((favorites.length / 12) + quizRatio).clamp(0, 1) / 2;
+    final quizRatio = (bestQuizScore / quizData.length).clamp(0.0, 1.0);
+    final favoritesRatio = (favorites.length / 12).clamp(0.0, 1.0);
+    final progress = (favoritesRatio + quizRatio) / 2;
 
     final categories = [
       (
@@ -266,6 +283,13 @@ class _HomeScreenState extends State<HomeScreen> {
         Icons.school_rounded,
         Colors.deepOrange.shade300,
         const HelpGuideScreen(),
+      ),
+      (
+        'favorites',
+        'Favoris',
+        Icons.favorite_rounded,
+        Colors.pink.shade400,
+        FavoritesScreen(favorites: favorites, onToggleFavorite: toggleFavorite),
       ),
       (
         'mythology',
@@ -380,7 +404,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       (
         'quiz',
-        'Quiz (plus tard)',
+        'Quiz',
         Icons.quiz_rounded,
         Colors.green.shade700,
         QuizScreen(onQuizFinished: refreshBestScore),
@@ -417,208 +441,199 @@ class _HomeScreenState extends State<HomeScreen> {
           const RelaxBackground(),
           loadingFavorites
               ? const Center(child: CircularProgressIndicator())
-              : Padding(
+              : ListView(
                   padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Explorer l’Égypte antique',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        'Une visite tranquille, visuelle et culturelle.',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: FilledButton.icon(
-                              onPressed: () => _openSection(
-                                'zen',
-                                ZenExploreScreen(
-                                  favorites: favorites,
-                                  onToggleFavorite: toggleFavorite,
-                                ),
+                  children: [
+                    Text(
+                      'Explorer l’Égypte antique',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Une visite tranquille, visuelle et culturelle.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: () => _openSection(
+                              'zen',
+                              ZenExploreScreen(
+                                favorites: favorites,
+                                onToggleFavorite: toggleFavorite,
                               ),
-                              icon: const Icon(Icons.spa_rounded),
-                              label: const Text('Parcours Zen'),
                             ),
+                            icon: const Icon(Icons.spa_rounded),
+                            label: const Text('Parcours Zen'),
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: lastSection == null
-                                  ? null
-                                  : () {
-                                      final page = _pageForKey(lastSection);
-                                      if (page != null) {
-                                        _openSection(lastSection!, page);
-                                      }
-                                    },
-                              icon: const Icon(Icons.play_arrow_rounded),
-                              label: const Text('Continuer'),
-                            ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: lastSection == null
+                                ? null
+                                : () {
+                                    final page = _pageForKey(lastSection);
+                                    if (page != null) {
+                                      _openSection(lastSection!, page);
+                                    }
+                                  },
+                            icon: const Icon(Icons.play_arrow_rounded),
+                            label: const Text('Continuer'),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Icon(Icons.insights_rounded),
-                                  const SizedBox(width: 8),
-                                  Text(
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(Icons.insights_rounded),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
                                     'Progression douce',
                                     style: Theme.of(
                                       context,
                                     ).textTheme.titleMedium,
                                   ),
-                                  const Spacer(),
-                                  Text('${(progress * 100).round()}%'),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              TweenAnimationBuilder<double>(
-                                tween: Tween(begin: 0, end: progress),
-                                duration: const Duration(milliseconds: 800),
-                                builder: (context, value, _) =>
-                                    LinearProgressIndicator(
-                                      value: value,
-                                      minHeight: 8,
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'Favoris: ${favorites.length} • Quiz en pause pour le moment',
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Expanded(
-                        child: ListView(
-                          children: [
-                            if (displayedCategories.isNotEmpty)
-                              SizedBox(
-                                height: 164 + ((_homeStyleNonce % 3) * 10),
-                                child: HomeCategoryCard(
-                                  title: displayedCategories[0].$2,
-                                  icon: displayedCategories[0].$3,
-                                  color: displayedCategories[0].$4,
-                                  borderRadius: _shapeFor(0),
-                                  lemonShape: _isLemonShape(0),
-                                  gradientColors: _gradientPair(
-                                    displayedCategories[0].$4,
-                                    0,
-                                  ),
-                                  onTap: () => _openSection(
-                                    displayedCategories[0].$1,
-                                    displayedCategories[0].$5,
-                                  ),
                                 ),
-                              ),
-                            const SizedBox(height: 12),
-                            for (
-                              int i = 1;
-                              i < displayedCategories.length;
-                              i += 3
-                            ) ...[
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  if (i < displayedCategories.length)
-                                    Expanded(
-                                      flex: 6,
-                                      child: SizedBox(
-                                        height:
-                                            176 +
-                                            (((_homeStyleNonce + i) % 3) * 8),
-                                        child: HomeCategoryCard(
-                                          title: displayedCategories[i].$2,
-                                          icon: displayedCategories[i].$3,
-                                          color: displayedCategories[i].$4,
-                                          borderRadius: _shapeFor(i),
-                                          lemonShape: _isLemonShape(i),
-                                          gradientColors: _gradientPair(
-                                            displayedCategories[i].$4,
-                                            i,
-                                          ),
-                                          onTap: () => _openSection(
-                                            displayedCategories[i].$1,
-                                            displayedCategories[i].$5,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  if (i + 1 < displayedCategories.length) ...[
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      flex: 4,
-                                      child: SizedBox(
-                                        height:
-                                            122 +
-                                            (((_homeStyleNonce + i) % 2) * 10),
-                                        child: HomeCategoryCard(
-                                          title: displayedCategories[i + 1].$2,
-                                          icon: displayedCategories[i + 1].$3,
-                                          color: displayedCategories[i + 1].$4,
-                                          borderRadius: _shapeFor(i + 1),
-                                          lemonShape: _isLemonShape(i + 1),
-                                          gradientColors: _gradientPair(
-                                            displayedCategories[i + 1].$4,
-                                            i + 1,
-                                          ),
-                                          onTap: () => _openSection(
-                                            displayedCategories[i + 1].$1,
-                                            displayedCategories[i + 1].$5,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                              if (i + 2 < displayedCategories.length) ...[
-                                const SizedBox(height: 12),
-                                SizedBox(
-                                  height:
-                                      116 + (((_homeStyleNonce + i) % 3) * 10),
-                                  child: HomeCategoryCard(
-                                    title: displayedCategories[i + 2].$2,
-                                    icon: displayedCategories[i + 2].$3,
-                                    color: displayedCategories[i + 2].$4,
-                                    borderRadius: _shapeFor(i + 2),
-                                    lemonShape: _isLemonShape(i + 2),
-                                    gradientColors: _gradientPair(
-                                      displayedCategories[i + 2].$4,
-                                      i + 2,
-                                    ),
-                                    onTap: () => _openSection(
-                                      displayedCategories[i + 2].$1,
-                                      displayedCategories[i + 2].$5,
-                                    ),
-                                  ),
-                                ),
+                                Text('${(progress * 100).round()}%'),
                               ],
-                              const SizedBox(height: 12),
-                            ],
+                            ),
+                            const SizedBox(height: 8),
+                            TweenAnimationBuilder<double>(
+                              tween: Tween(begin: 0, end: progress),
+                              duration: const Duration(milliseconds: 800),
+                              builder: (context, value, _) =>
+                                  LinearProgressIndicator(
+                                    value: value,
+                                    minHeight: 8,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Favoris: ${favorites.length} • Meilleur score au quiz: $bestQuizScore/${quizData.length}',
+                            ),
                           ],
                         ),
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    ...[
+                      if (displayedCategories.isNotEmpty)
+                        SizedBox(
+                          height: 164 + ((_homeStyleNonce % 3) * 10),
+                          child: HomeCategoryCard(
+                            title: displayedCategories[0].$2,
+                            icon: displayedCategories[0].$3,
+                            color: displayedCategories[0].$4,
+                            borderRadius: _shapeFor(0),
+                            lemonShape: _isLemonShape(0),
+                            gradientColors: _gradientPair(
+                              displayedCategories[0].$4,
+                              0,
+                            ),
+                            onTap: () => _openSection(
+                              displayedCategories[0].$1,
+                              displayedCategories[0].$5,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 12),
+                      for (
+                        int i = 1;
+                        i < displayedCategories.length;
+                        i += 3
+                      ) ...[
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (i < displayedCategories.length)
+                              Expanded(
+                                flex: 6,
+                                child: SizedBox(
+                                  height:
+                                      176 + (((_homeStyleNonce + i) % 3) * 8),
+                                  child: HomeCategoryCard(
+                                    title: displayedCategories[i].$2,
+                                    icon: displayedCategories[i].$3,
+                                    color: displayedCategories[i].$4,
+                                    borderRadius: _shapeFor(i),
+                                    lemonShape: _isLemonShape(i),
+                                    gradientColors: _gradientPair(
+                                      displayedCategories[i].$4,
+                                      i,
+                                    ),
+                                    onTap: () => _openSection(
+                                      displayedCategories[i].$1,
+                                      displayedCategories[i].$5,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            if (i + 1 < displayedCategories.length) ...[
+                              const SizedBox(width: 12),
+                              Expanded(
+                                flex: 4,
+                                child: SizedBox(
+                                  height:
+                                      122 + (((_homeStyleNonce + i) % 2) * 10),
+                                  child: HomeCategoryCard(
+                                    title: displayedCategories[i + 1].$2,
+                                    icon: displayedCategories[i + 1].$3,
+                                    color: displayedCategories[i + 1].$4,
+                                    borderRadius: _shapeFor(i + 1),
+                                    lemonShape: _isLemonShape(i + 1),
+                                    gradientColors: _gradientPair(
+                                      displayedCategories[i + 1].$4,
+                                      i + 1,
+                                    ),
+                                    onTap: () => _openSection(
+                                      displayedCategories[i + 1].$1,
+                                      displayedCategories[i + 1].$5,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        if (i + 2 < displayedCategories.length) ...[
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            height: 116 + (((_homeStyleNonce + i) % 3) * 10),
+                            child: HomeCategoryCard(
+                              title: displayedCategories[i + 2].$2,
+                              icon: displayedCategories[i + 2].$3,
+                              color: displayedCategories[i + 2].$4,
+                              borderRadius: _shapeFor(i + 2),
+                              lemonShape: _isLemonShape(i + 2),
+                              gradientColors: _gradientPair(
+                                displayedCategories[i + 2].$4,
+                                i + 2,
+                              ),
+                              onTap: () => _openSection(
+                                displayedCategories[i + 2].$1,
+                                displayedCategories[i + 2].$5,
+                              ),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 12),
+                      ],
                     ],
-                  ),
+                  ],
                 ),
         ],
       ),

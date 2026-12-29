@@ -2,8 +2,34 @@ import 'package:flutter/material.dart';
 
 import '../data/global_gallery_data.dart';
 import '../data/pharaohs_data.dart';
+import '../models/pharaoh.dart';
 import '../widgets/info_card.dart';
 import 'detail_screen.dart';
+
+/// Fiche partagée avec la page Favoris.
+DetailScreen buildPharaohDetail(
+  Pharaoh p, {
+  required bool isFavorite,
+  required VoidCallback onFavoriteToggle,
+}) {
+  return DetailScreen(
+    title: p.name,
+    subtitle: '${p.era} • ${p.role}',
+    description:
+        'Repères essentiels pour comprendre la place de ${p.name} dans l’histoire égyptienne.',
+    imagePath: p.imagePath,
+    imageSourceUrl: p.imageSourceUrl,
+    galleryImages: pharaohsData.map((e) => e.imagePath).toList(),
+    galleryTitles: pharaohsData.map((e) => e.name).toList(),
+    galleryIndex: pharaohsData.indexWhere((e) => e.id == p.id),
+    globalGalleryImages: GlobalGalleryData.buildImages(),
+    globalGalleryTitles: GlobalGalleryData.buildTitles(),
+    globalGalleryIndex: GlobalGalleryData.indexForPharaohId(p.id),
+    extraLines: p.facts,
+    isFavorite: isFavorite,
+    onFavoriteToggle: onFavoriteToggle,
+  );
+}
 
 class PharaohsScreen extends StatefulWidget {
   const PharaohsScreen({
@@ -101,31 +127,12 @@ class _PharaohsScreenState extends State<PharaohsScreen> {
                         : Icons.workspace_premium_rounded,
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => DetailScreen(
-                          title: p.name,
-                          subtitle: '${p.era} • ${p.role}',
-                          description:
-                              'Repères essentiels pour comprendre la place de ${p.name} dans l’histoire égyptienne.',
-                          imagePath: p.imagePath,
-                          imageSourceUrl: p.imageSourceUrl,
-                          galleryImages: pharaohsData
-                              .map((e) => e.imagePath)
-                              .toList(),
-                          galleryTitles: pharaohsData
-                              .map((e) => e.name)
-                              .toList(),
-                          galleryIndex: pharaohsData.indexWhere(
-                            (e) => e.id == p.id,
-                          ),
-                          globalGalleryImages: GlobalGalleryData.buildImages(),
-                          globalGalleryTitles: GlobalGalleryData.buildTitles(),
-                          globalGalleryIndex:
-                              GlobalGalleryData.indexForPharaohId(p.id),
-                          extraLines: p.facts,
+                        builder: (_) => buildPharaohDetail(
+                          p,
                           isFavorite: isFav,
                           onFavoriteToggle: () async {
                             await widget.onToggleFavorite(p.id);
-                            setState(() {});
+                            if (mounted) setState(() {});
                           },
                         ),
                       ),

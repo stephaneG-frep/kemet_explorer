@@ -33,7 +33,7 @@ class HelpGuideScreen extends StatelessWidget {
           _GuideCard(
             title: '5. Favoris et progression',
             text:
-                'Marque les éléments avec le cœur pour les retrouver plus facilement et suivre ta progression.',
+                'Marque un dieu ou un pharaon avec le cœur: tu le retrouves dans la page Favoris, et ta progression avance.',
           ),
           _GuideCard(
             title: '6. Quiz et chatbot',
