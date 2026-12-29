@@ -77,9 +77,9 @@ const quizData = [
     correctIndex: 0,
   ),
   QuizQuestion(
-    question: 'L’Ankh symbolise principalement...',
-    options: ['La navigation', 'Le désert', 'La vie', 'Le commerce'],
-    correctIndex: 2,
+    question: 'Quel dieu à tête de chacal veille sur l’embaumement ?',
+    options: ['Horus', 'Sobek', 'Khnoum', 'Anubis'],
+    correctIndex: 3,
   ),
   QuizQuestion(
     question: 'Qui est généralement considéré comme l’unificateur initial ?',

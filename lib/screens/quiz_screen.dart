@@ -54,8 +54,10 @@ class _QuizScreenState extends State<QuizScreen> {
       if (widget.onQuizFinished != null) {
         await widget.onQuizFinished!.call();
       }
+      if (!mounted) return;
       setState(() => finished = true);
     } else {
+      if (!mounted) return;
       setState(() {
         current++;
         selectedIndex = null;
