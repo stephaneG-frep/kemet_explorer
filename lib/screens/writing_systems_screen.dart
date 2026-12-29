@@ -24,14 +24,14 @@ class _WritingSystemsScreenState extends State<WritingSystemsScreen> {
     _HieroglyphSign('𓃀', 'D58', 'Jambe', 'b'),
     _HieroglyphSign('𓊪', 'Q3', 'Tabouret', 'p'),
     _HieroglyphSign('𓂋', 'D21', 'Bouche', 'r'),
-    _HieroglyphSign('𓉔', 'V28', 'Mèche', 'ḥ'),
+    _HieroglyphSign('𓎛', 'V28', 'Mèche', 'ḥ'),
     _HieroglyphSign('𓐍', 'Aa1', 'Placenta (trad.)', 'ḫ'),
     _HieroglyphSign('𓋴', 'S29', 'Tissu plié', 's'),
     _HieroglyphSign('𓊃', 'O34', 'Verrou', 'z'),
     _HieroglyphSign('𓏏', 'X1', 'Pain rond', 't'),
     _HieroglyphSign('𓍿', 'V13', 'Corde attachée', 'ṯ'),
     _HieroglyphSign('𓅓', 'G17', 'Chouette', 'm'),
-    _HieroglyphSign('𓄔', 'E34', 'Lièvre', 'wn'),
+    _HieroglyphSign('𓉔', 'O4', 'Abri de roseaux', 'h'),
   ];
 
   final copticAlphabet = const [
