@@ -5,6 +5,8 @@ const pharaohsData = [
     id: 'narmer',
     name: 'Narmer',
     era: 'Période thinite',
+    dynasty: 'Ire dynastie',
+    startYear: -3100,
     role: 'Souverain de l’unification',
     facts: [
       'Souvent associé à l’unification de la Haute et de la Basse Égypte.',
@@ -18,9 +20,11 @@ const pharaohsData = [
     id: 'djoser',
     name: 'Djéser',
     era: 'Ancien Empire',
+    dynasty: 'IIIe dynastie',
+    startYear: -2667,
     role: 'Roi de la IIIe dynastie',
     facts: [
-      'Règne vers 2670-2650 av. J.-C.',
+      'Règne vers 2667-2648 av. J.-C.',
       'Commanditaire de la pyramide à degrés de Saqqarah.',
       'Souverain majeur du début de l’architecture monumentale en pierre.',
     ],
@@ -31,6 +35,8 @@ const pharaohsData = [
     id: 'snefrou',
     name: 'Snéfrou',
     era: 'Ancien Empire',
+    dynasty: 'IVe dynastie',
+    startYear: -2613,
     role: 'Grand bâtisseur de la IVe dynastie',
     facts: [
       'Père de Khéops.',
@@ -44,32 +50,38 @@ const pharaohsData = [
     id: 'sekhmket',
     name: 'Sekhemkhet',
     era: 'Ancien Empire',
+    dynasty: 'IIIe dynastie',
+    startYear: -2648,
     role: 'Roi de la IIIe dynastie',
     facts: [
       'Règne court au IIIe millénaire av. J.-C.',
       'Projet pyramidal inachevé à Saqqarah.',
       'Règne important pour la transition post-Djéser.',
     ],
-    imagePath: 'assets/images/den.jpg',
+    imagePath: 'assets/images/kemet_1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Sekhemkhet',
   ),
   Pharaoh(
     id: 'den',
     name: 'Den',
     era: 'Ire dynastie',
+    dynasty: 'Ire dynastie',
+    startYear: -2970,
     role: 'Roi des premières dynasties',
     facts: [
       'Souverain marquant de la période thinite.',
       'Contribue à renforcer les institutions royales naissantes.',
       'Figure clé de la consolidation de l’État égyptien ancien.',
     ],
-    imagePath: 'assets/images/qaa.jpg',
+    imagePath: 'assets/images/den.jpg',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Den_(pharaoh)',
   ),
   Pharaoh(
     id: 'kheops',
     name: 'Khéops',
     era: 'Ancien Empire',
+    dynasty: 'IVe dynastie',
+    startYear: -2589,
     role: 'Bâtisseur de la Grande Pyramide',
     facts: [
       'Règne vers 2589-2566 av. J.-C.',
@@ -83,6 +95,8 @@ const pharaohsData = [
     id: 'djedefre',
     name: 'Djédefrê',
     era: 'Ancien Empire',
+    dynasty: 'IVe dynastie',
+    startYear: -2566,
     role: 'Successeur de Khéops',
     facts: [
       'Fils probable de Khéops.',
@@ -96,6 +110,8 @@ const pharaohsData = [
     id: 'khafre',
     name: 'Khéphren',
     era: 'Ancien Empire',
+    dynasty: 'IVe dynastie',
+    startYear: -2558,
     role: 'Pharaon de Gizeh',
     facts: [
       'Règne après Khéops.',
@@ -109,19 +125,23 @@ const pharaohsData = [
     id: 'menkaure',
     name: 'Mykérinos',
     era: 'Ancien Empire',
+    dynasty: 'IVe dynastie',
+    startYear: -2532,
     role: 'Roi de la IVe dynastie',
     facts: [
-      'Règne vers 2530-2510 av. J.-C.',
+      'Règne vers 2532-2503 av. J.-C.',
       'Fait ériger la troisième grande pyramide de Gizeh.',
       'Connu par plusieurs triades sculptées remarquables.',
     ],
-    imagePath: 'assets/images/semerkhet.jpeg',
+    imagePath: 'assets/images/kemet_1.webp',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Menkaure',
   ),
   Pharaoh(
     id: 'hatchepsout',
     name: 'Hatchepsout',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1479,
     role: 'Pharaon et réformatrice',
     facts: [
       'Une des rares femmes pharaons.',
@@ -135,6 +155,8 @@ const pharaohsData = [
     id: 'tiyi',
     name: 'Tiyi',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1390,
     role: 'Grande épouse royale d’Amenhotep III',
     facts: [
       'Reine influente de la XVIIIe dynastie.',
@@ -148,6 +170,8 @@ const pharaohsData = [
     id: 'thoutmosis3',
     name: 'Thoutmôsis III',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1479,
     role: 'Conquérant et stratège',
     facts: [
       'Mène plusieurs campagnes militaires victorieuses.',
@@ -161,6 +185,8 @@ const pharaohsData = [
     id: 'akhenaton',
     name: 'Akhenaton',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1353,
     role: 'Réformateur religieux',
     facts: [
       'Favorise le culte d’Aton.',
@@ -174,6 +200,8 @@ const pharaohsData = [
     id: 'nefertiti',
     name: 'Néfertiti',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1352,
     role: 'Grande épouse royale de la période amarnienne',
     facts: [
       'Figure emblématique du règne d’Akhenaton.',
@@ -187,6 +215,8 @@ const pharaohsData = [
     id: 'pepi1',
     name: 'Pépi Ier',
     era: 'Ancien Empire',
+    dynasty: 'VIe dynastie',
+    startYear: -2332,
     role: 'Pharaon de la VIe dynastie',
     facts: [
       'Règne long durant l’Ancien Empire.',
@@ -200,9 +230,11 @@ const pharaohsData = [
     id: 'merenre1',
     name: 'Mérenrê Ier',
     era: 'Ancien Empire',
+    dynasty: 'VIe dynastie',
+    startYear: -2283,
     role: 'Roi de la VIe dynastie',
     facts: [
-      'Règne vers 2287-2278 av. J.-C.',
+      'Règne vers 2283-2278 av. J.-C.',
       'Poursuit les politiques de Pépi Ier.',
       'Maintient les expéditions et les contacts avec la Nubie.',
     ],
@@ -213,6 +245,8 @@ const pharaohsData = [
     id: 'pepi2',
     name: 'Pépi II',
     era: 'Ancien Empire',
+    dynasty: 'VIe dynastie',
+    startYear: -2278,
     role: 'Roi de la VIe dynastie',
     facts: [
       'Règne très long, vers 2278-2184 av. J.-C. (dates discutées).',
@@ -226,9 +260,11 @@ const pharaohsData = [
     id: 'mentouhotep2',
     name: 'Montouhotep II',
     era: 'Moyen Empire',
+    dynasty: 'XIe dynastie',
+    startYear: -2055,
     role: 'Roi de réunification',
     facts: [
-      'Règne vers 2061-2010 av. J.-C.',
+      'Règne vers 2055-2004 av. J.-C.',
       'Réunifie l’Égypte après la Première Période intermédiaire.',
       'Souvent vu comme le fondateur du Moyen Empire.',
     ],
@@ -239,6 +275,8 @@ const pharaohsData = [
     id: 'amenemhat1',
     name: 'Amenemhat Ier',
     era: 'Moyen Empire',
+    dynasty: 'XIIe dynastie',
+    startYear: -1991,
     role: 'Fondateur de la XIIe dynastie',
     facts: [
       'Règne vers 1991-1962 av. J.-C.',
@@ -252,6 +290,8 @@ const pharaohsData = [
     id: 'senousret1',
     name: 'Sésostris Ier',
     era: 'Moyen Empire',
+    dynasty: 'XIIe dynastie',
+    startYear: -1971,
     role: 'Roi de la XIIe dynastie',
     facts: [
       'Règne vers 1971-1926 av. J.-C.',
@@ -265,6 +305,8 @@ const pharaohsData = [
     id: 'senousret3',
     name: 'Sésostris III',
     era: 'Moyen Empire',
+    dynasty: 'XIIe dynastie',
+    startYear: -1878,
     role: 'Roi militaire et administrateur',
     facts: [
       'Règne vers 1878-1839 av. J.-C.',
@@ -278,6 +320,8 @@ const pharaohsData = [
     id: 'sobekneferou',
     name: 'Sobeknéferou',
     era: 'Moyen Empire',
+    dynasty: 'XIIe dynastie',
+    startYear: -1806,
     role: 'Reine-pharaon de la XIIe dynastie',
     facts: [
       'Dernière souveraine de la XIIe dynastie.',
@@ -291,6 +335,8 @@ const pharaohsData = [
     id: 'ahmosis1',
     name: 'Ahmôsis Ier',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1550,
     role: 'Fondateur de la XVIIIe dynastie',
     facts: [
       'Règne vers 1550-1525 av. J.-C.',
@@ -304,9 +350,11 @@ const pharaohsData = [
     id: 'amenhotep3',
     name: 'Amenhotep III',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1391,
     role: 'Roi de prospérité',
     facts: [
-      'Règne vers 1390-1352 av. J.-C.',
+      'Règne vers 1391-1353 av. J.-C.',
       'Période de richesse, diplomatie et grands chantiers.',
       'Fait ériger de nombreux monuments prestigieux.',
     ],
@@ -317,6 +365,8 @@ const pharaohsData = [
     id: 'toutankhamon',
     name: 'Toutânkhamon',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1332,
     role: 'Jeune pharaon célèbre',
     facts: [
       'Monte sur le trône très jeune.',
@@ -330,6 +380,8 @@ const pharaohsData = [
     id: 'seti1',
     name: 'Séthi Ier',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1290,
     role: 'Pharaon bâtisseur',
     facts: [
       'Père de Ramsès II.',
@@ -343,6 +395,8 @@ const pharaohsData = [
     id: 'meneptah',
     name: 'Mérenptah',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1213,
     role: 'Roi de la XIXe dynastie',
     facts: [
       'Règne vers 1213-1203 av. J.-C.',
@@ -356,6 +410,8 @@ const pharaohsData = [
     id: 'nefertari',
     name: 'Néfertari',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1278,
     role: 'Grande épouse royale de Ramsès II',
     facts: [
       'Reine prestigieuse de la XIXe dynastie.',
@@ -369,6 +425,8 @@ const pharaohsData = [
     id: 'ramses2',
     name: 'Ramsès II',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1279,
     role: 'Grand conquérant et bâtisseur',
     facts: [
       'Long règne de plus de 60 ans.',
@@ -382,6 +440,8 @@ const pharaohsData = [
     id: 'ramses3',
     name: 'Ramsès III',
     era: 'Nouvel Empire',
+    dynasty: 'XXe dynastie',
+    startYear: -1186,
     role: 'Défenseur du royaume',
     facts: [
       'Affronte des menaces extérieures importantes.',
@@ -395,6 +455,8 @@ const pharaohsData = [
     id: 'sheshonq1',
     name: 'Sheshonq Ier',
     era: 'Troisième Période intermédiaire',
+    dynasty: 'XXIIe dynastie',
+    startYear: -943,
     role: 'Fondateur de la XXIIe dynastie',
     facts: [
       'Règne vers 943-922 av. J.-C.',
@@ -408,6 +470,8 @@ const pharaohsData = [
     id: 'taharqa',
     name: 'Taharqa',
     era: 'Basse époque',
+    dynasty: 'XXVe dynastie',
+    startYear: -690,
     role: 'Roi koushite de la XXVe dynastie',
     facts: [
       'Règne vers 690-664 av. J.-C.',
@@ -421,6 +485,8 @@ const pharaohsData = [
     id: 'taousert',
     name: 'Taousert',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1191,
     role: 'Reine-pharaon de la fin de la XIXe dynastie',
     facts: [
       'Souveraine de la période de transition entre XIXe et XXe dynasties.',
@@ -434,6 +500,8 @@ const pharaohsData = [
     id: 'psammetique1',
     name: 'Psammétique Ier',
     era: 'Basse époque',
+    dynasty: 'XXVIe dynastie',
+    startYear: -664,
     role: 'Roi de réunification',
     facts: [
       'Fondateur de la XXVIe dynastie.',
@@ -446,7 +514,9 @@ const pharaohsData = [
   Pharaoh(
     id: 'cleopatre7',
     name: 'Cléopâtre VII',
-    era: 'Basse époque tardive',
+    era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -51,
     role: 'Dernière souveraine lagide',
     facts: [
       'Règne dans un contexte romain.',
@@ -460,6 +530,8 @@ const pharaohsData = [
     id: 'ptolemee1',
     name: 'Ptolémée Ier Sôter',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -305,
     role: 'Fondateur de la dynastie lagide',
     facts: [
       'Règne en Égypte de 305 à 282 av. J.-C.',
@@ -473,22 +545,26 @@ const pharaohsData = [
     id: 'qa_a',
     name: 'Qâ',
     era: 'Ire dynastie',
+    dynasty: 'Ire dynastie',
+    startYear: -2910,
     role: 'Roi de la fin de la Ire dynastie',
     facts: [
       'Règne vers la fin du XXXe siècle av. J.-C.',
       'Souvent considéré comme l’un des derniers rois de la Ire dynastie.',
       'Période de consolidation du pouvoir dynastique ancien.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/qaa.jpg',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Qa%27a',
   ),
   Pharaoh(
     id: 'houni',
     name: 'Houni',
     era: 'Ancien Empire',
+    dynasty: 'IIIe dynastie',
+    startYear: -2637,
     role: 'Dernier roi de la IIIe dynastie',
     facts: [
-      'Règne vers 2630-2610 av. J.-C. (approximatif).',
+      'Règne vers 2637-2613 av. J.-C. (approximatif).',
       'Marque la transition vers la IVe dynastie.',
       'Figure clé de la fin des débuts de l’Ancien Empire.',
     ],
@@ -499,9 +575,11 @@ const pharaohsData = [
     id: 'shepseskaf',
     name: 'Chepseskaf',
     era: 'Ancien Empire',
+    dynasty: 'IVe dynastie',
+    startYear: -2503,
     role: 'Roi de la IVe dynastie',
     facts: [
-      'Règne vers 2510-2500 av. J.-C.',
+      'Règne vers 2503-2498 av. J.-C.',
       'Succède à Mykérinos.',
       'Connu pour son tombeau mastaba monumental à Saqqarah.',
     ],
@@ -512,6 +590,8 @@ const pharaohsData = [
     id: 'ounas',
     name: 'Ounas',
     era: 'Ancien Empire',
+    dynasty: 'Ve dynastie',
+    startYear: -2375,
     role: 'Dernier roi de la Ve dynastie',
     facts: [
       'Règne vers 2375-2345 av. J.-C.',
@@ -525,6 +605,8 @@ const pharaohsData = [
     id: 'amenemhat3',
     name: 'Amenemhat III',
     era: 'Moyen Empire',
+    dynasty: 'XIIe dynastie',
+    startYear: -1860,
     role: 'Grand roi de la XIIe dynastie',
     facts: [
       'Règne vers 1860-1814 av. J.-C.',
@@ -538,6 +620,8 @@ const pharaohsData = [
     id: 'amenhotep1',
     name: 'Amenhotep Ier',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1525,
     role: 'Roi de la XVIIIe dynastie',
     facts: [
       'Règne vers 1525-1504 av. J.-C.',
@@ -551,6 +635,8 @@ const pharaohsData = [
     id: 'thoutmosis1',
     name: 'Thoutmôsis Ier',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1504,
     role: 'Roi conquérant',
     facts: [
       'Règne vers 1504-1492 av. J.-C.',
@@ -564,6 +650,8 @@ const pharaohsData = [
     id: 'thoutmosis2',
     name: 'Thoutmôsis II',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1492,
     role: 'Roi de la XVIIIe dynastie',
     facts: [
       'Règne vers 1492-1479 av. J.-C. (approximatif).',
@@ -577,9 +665,11 @@ const pharaohsData = [
     id: 'horemheb',
     name: 'Horemheb',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1319,
     role: 'Roi restaurateur',
     facts: [
-      'Règne vers 1323-1295 av. J.-C.',
+      'Règne vers 1319-1292 av. J.-C.',
       'Réorganise l’État après la période amarnienne.',
       'Prépare la transition vers la XIXe dynastie.',
     ],
@@ -590,6 +680,8 @@ const pharaohsData = [
     id: 'ramses1',
     name: 'Ramsès Ier',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1292,
     role: 'Fondateur de la XIXe dynastie',
     facts: [
       'Règne vers 1292-1290 av. J.-C.',
@@ -603,6 +695,8 @@ const pharaohsData = [
     id: 'seti2',
     name: 'Séthi II',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1203,
     role: 'Roi de la XIXe dynastie',
     facts: [
       'Règne vers 1203-1197 av. J.-C.',
@@ -616,6 +710,8 @@ const pharaohsData = [
     id: 'siptah',
     name: 'Siptah',
     era: 'Nouvel Empire',
+    dynasty: 'XIXe dynastie',
+    startYear: -1197,
     role: 'Roi de la fin de la XIXe dynastie',
     facts: [
       'Règne vers 1197-1191 av. J.-C.',
@@ -629,6 +725,8 @@ const pharaohsData = [
     id: 'ramses4',
     name: 'Ramsès IV',
     era: 'Nouvel Empire',
+    dynasty: 'XXe dynastie',
+    startYear: -1155,
     role: 'Roi de la XXe dynastie',
     facts: [
       'Règne vers 1155-1149 av. J.-C.',
@@ -642,6 +740,8 @@ const pharaohsData = [
     id: 'ramses6',
     name: 'Ramsès VI',
     era: 'Nouvel Empire',
+    dynasty: 'XXe dynastie',
+    startYear: -1145,
     role: 'Roi de la XXe dynastie',
     facts: [
       'Règne vers 1145-1137 av. J.-C.',
@@ -655,6 +755,8 @@ const pharaohsData = [
     id: 'osorkon2',
     name: 'Osorkon II',
     era: 'Troisième Période intermédiaire',
+    dynasty: 'XXIIe dynastie',
+    startYear: -872,
     role: 'Roi de la XXIIe dynastie',
     facts: [
       'Règne vers 872-837 av. J.-C.',
@@ -668,6 +770,8 @@ const pharaohsData = [
     id: 'nekaw2',
     name: 'Néchao II',
     era: 'Basse époque',
+    dynasty: 'XXVIe dynastie',
+    startYear: -610,
     role: 'Roi de la XXVIe dynastie',
     facts: [
       'Règne vers 610-595 av. J.-C.',
@@ -681,6 +785,8 @@ const pharaohsData = [
     id: 'ahmosis2',
     name: 'Amasis (Ahmôsis II)',
     era: 'Basse époque',
+    dynasty: 'XXVIe dynastie',
+    startYear: -570,
     role: 'Roi de la XXVIe dynastie',
     facts: [
       'Règne vers 570-526 av. J.-C.',
@@ -694,6 +800,8 @@ const pharaohsData = [
     id: 'ptolemee2',
     name: 'Ptolémée II Philadelphe',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -282,
     role: 'Roi lagide',
     facts: [
       'Règne de 282 à 246 av. J.-C.',
@@ -707,6 +815,8 @@ const pharaohsData = [
     id: 'ptolemee3',
     name: 'Ptolémée III Évergète',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -246,
     role: 'Roi lagide',
     facts: [
       'Règne de 246 à 222 av. J.-C.',
@@ -720,6 +830,8 @@ const pharaohsData = [
     id: 'ptolemee5',
     name: 'Ptolémée V Épiphane',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -204,
     role: 'Roi lagide',
     facts: [
       'Règne de 204 à 180 av. J.-C.',
@@ -733,6 +845,8 @@ const pharaohsData = [
     id: 'intef2',
     name: 'Antef II',
     era: 'Première Période intermédiaire',
+    dynasty: 'XIe dynastie',
+    startYear: -2112,
     role: 'Roi thébain de la XIe dynastie',
     facts: [
       'Règne vers 2112-2063 av. J.-C.',
@@ -746,9 +860,11 @@ const pharaohsData = [
     id: 'intef3',
     name: 'Antef III',
     era: 'Première Période intermédiaire',
+    dynasty: 'XIe dynastie',
+    startYear: -2063,
     role: 'Roi thébain de la XIe dynastie',
     facts: [
-      'Règne vers 2063-2061 av. J.-C.',
+      'Règne vers 2063-2055 av. J.-C.',
       'Père de Montouhotep II.',
       'Contribue à préparer la réunification de l’Égypte.',
     ],
@@ -759,6 +875,8 @@ const pharaohsData = [
     id: 'kamose',
     name: 'Kamosé',
     era: 'Deuxième Période intermédiaire',
+    dynasty: 'XVIIe dynastie',
+    startYear: -1555,
     role: 'Roi thébain de la XVIIe dynastie',
     facts: [
       'Règne vers 1555-1550 av. J.-C.',
@@ -772,9 +890,11 @@ const pharaohsData = [
     id: 'aï',
     name: 'Aÿ',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1323,
     role: 'Roi de la XVIIIe dynastie',
     facts: [
-      'Règne vers 1327-1323 av. J.-C.',
+      'Règne vers 1323-1319 av. J.-C.',
       'Succède à Toutânkhamon.',
       'Période de transition avant Horemheb.',
     ],
@@ -785,6 +905,8 @@ const pharaohsData = [
     id: 'ramses7',
     name: 'Ramsès VII',
     era: 'Nouvel Empire',
+    dynasty: 'XXe dynastie',
+    startYear: -1136,
     role: 'Roi de la XXe dynastie',
     facts: [
       'Règne vers 1136-1129 av. J.-C.',
@@ -798,6 +920,8 @@ const pharaohsData = [
     id: 'ramses9',
     name: 'Ramsès IX',
     era: 'Nouvel Empire',
+    dynasty: 'XXe dynastie',
+    startYear: -1129,
     role: 'Roi de la XXe dynastie',
     facts: [
       'Règne vers 1129-1111 av. J.-C.',
@@ -811,6 +935,8 @@ const pharaohsData = [
     id: 'smendes',
     name: 'Smendès',
     era: 'Troisième Période intermédiaire',
+    dynasty: 'XXIe dynastie',
+    startYear: -1077,
     role: 'Fondateur de la XXIe dynastie',
     facts: [
       'Règne vers 1077-1051 av. J.-C.',
@@ -824,6 +950,8 @@ const pharaohsData = [
     id: 'psousennes1',
     name: 'Psousennès Ier',
     era: 'Troisième Période intermédiaire',
+    dynasty: 'XXIe dynastie',
+    startYear: -1047,
     role: 'Roi de la XXIe dynastie',
     facts: [
       'Règne vers 1047-1001 av. J.-C.',
@@ -837,6 +965,8 @@ const pharaohsData = [
     id: 'takelot2',
     name: 'Takélot II',
     era: 'Troisième Période intermédiaire',
+    dynasty: 'XXIIe dynastie',
+    startYear: -845,
     role: 'Roi de la XXIIe dynastie',
     facts: [
       'Règne vers 845-835 av. J.-C.',
@@ -850,9 +980,11 @@ const pharaohsData = [
     id: 'piy',
     name: 'Piye',
     era: 'Basse époque',
+    dynasty: 'XXVe dynastie',
+    startYear: -747,
     role: 'Roi koushite de la XXVe dynastie',
     facts: [
-      'Règne vers 744-714 av. J.-C.',
+      'Règne vers 747-716 av. J.-C.',
       'Initie la conquête nubienne de l’Égypte.',
       'Connu pour sa grande stèle triomphale.',
     ],
@@ -863,9 +995,11 @@ const pharaohsData = [
     id: 'shabaka',
     name: 'Shabaka',
     era: 'Basse époque',
+    dynasty: 'XXVe dynastie',
+    startYear: -716,
     role: 'Roi koushite de la XXVe dynastie',
     facts: [
-      'Règne vers 721-707 av. J.-C.',
+      'Règne vers 716-702 av. J.-C.',
       'Consolide la domination nubienne sur l’Égypte.',
       'Associé à la transmission de traditions religieuses memphites.',
     ],
@@ -876,6 +1010,8 @@ const pharaohsData = [
     id: 'aspelta',
     name: 'Aspelta',
     era: 'Basse époque',
+    dynasty: 'Royaume de Napata',
+    startYear: -593,
     role: 'Roi de Napata lié à l’héritage égyptien',
     facts: [
       'Règne vers 593-568 av. J.-C.',
@@ -889,6 +1025,8 @@ const pharaohsData = [
     id: 'cambyse2',
     name: 'Cambyse II',
     era: 'Première domination perse',
+    dynasty: 'XXVIIe dynastie (perse)',
+    startYear: -525,
     role: 'Pharaon achéménide',
     facts: [
       'Règne sur l’Égypte de 525 à 522 av. J.-C.',
@@ -902,6 +1040,8 @@ const pharaohsData = [
     id: 'darius1',
     name: 'Darius Ier',
     era: 'Première domination perse',
+    dynasty: 'XXVIIe dynastie (perse)',
+    startYear: -522,
     role: 'Pharaon achéménide',
     facts: [
       'Règne sur l’Égypte de 522 à 486 av. J.-C.',
@@ -915,6 +1055,8 @@ const pharaohsData = [
     id: 'artaxerxes3',
     name: 'Artaxerxès III',
     era: 'Seconde domination perse',
+    dynasty: 'Seconde domination perse',
+    startYear: -343,
     role: 'Pharaon achéménide',
     facts: [
       'Règne sur l’Égypte de 343 à 338 av. J.-C.',
@@ -928,6 +1070,8 @@ const pharaohsData = [
     id: 'nectanebo1',
     name: 'Nectanébo Ier',
     era: 'Basse époque',
+    dynasty: 'XXXe dynastie',
+    startYear: -380,
     role: 'Roi de la XXXe dynastie',
     facts: [
       'Règne de 380 à 362 av. J.-C.',
@@ -941,6 +1085,8 @@ const pharaohsData = [
     id: 'teos',
     name: 'Téos',
     era: 'Basse époque',
+    dynasty: 'XXXe dynastie',
+    startYear: -362,
     role: 'Roi de la XXXe dynastie',
     facts: [
       'Règne de 362 à 360 av. J.-C.',
@@ -954,6 +1100,8 @@ const pharaohsData = [
     id: 'nectanebo2',
     name: 'Nectanébo II',
     era: 'Basse époque',
+    dynasty: 'XXXe dynastie',
+    startYear: -360,
     role: 'Dernier pharaon égyptien indigène',
     facts: [
       'Règne de 360 à 343 av. J.-C.',
@@ -967,6 +1115,8 @@ const pharaohsData = [
     id: 'berenice2',
     name: 'Bérénice II',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -245,
     role: 'Reine lagide',
     facts: [
       'Reine associée au règne de Ptolémée III.',
@@ -980,6 +1130,8 @@ const pharaohsData = [
     id: 'arsinoe2',
     name: 'Arsinoé II',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -277,
     role: 'Reine lagide',
     facts: [
       'Reine associée au règne de Ptolémée II.',
@@ -993,6 +1145,8 @@ const pharaohsData = [
     id: 'ptolemee6',
     name: 'Ptolémée VI Philométor',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -180,
     role: 'Roi lagide',
     facts: [
       'Règne de 180 à 145 av. J.-C.',
@@ -1006,6 +1160,8 @@ const pharaohsData = [
     id: 'ptolemee8',
     name: 'Ptolémée VIII Évergète II',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -170,
     role: 'Roi lagide',
     facts: [
       'Règne par phases entre 170 et 116 av. J.-C.',
@@ -1019,6 +1175,8 @@ const pharaohsData = [
     id: 'cleopatre2',
     name: 'Cléopâtre II',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -175,
     role: 'Reine lagide',
     facts: [
       'Co-règne au IIe siècle av. J.-C.',
@@ -1032,6 +1190,8 @@ const pharaohsData = [
     id: 'cleopatre3',
     name: 'Cléopâtre III',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -142,
     role: 'Reine lagide',
     facts: [
       'Active au IIe siècle av. J.-C.',
@@ -1045,6 +1205,8 @@ const pharaohsData = [
     id: 'ptolemee12',
     name: 'Ptolémée XII Aulète',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -80,
     role: 'Roi lagide',
     facts: [
       'Règne de 80 à 58 puis 55 à 51 av. J.-C.',
@@ -1058,19 +1220,23 @@ const pharaohsData = [
     id: 'semerkhet',
     name: 'Semerkhet',
     era: 'Ire dynastie',
+    dynasty: 'Ire dynastie',
+    startYear: -2920,
     role: 'Roi des premières dynasties',
     facts: [
-      'Règne vers la fin du IIIe millénaire av. J.-C.',
+      'Règne au début du IIIe millénaire av. J.-C.',
       'Souverain attesté par des inscriptions royales anciennes.',
       'Participe à la consolidation de l’État dynastique primitif.',
     ],
-    imagePath: 'assets/images/kemet_1.webp',
+    imagePath: 'assets/images/semerkhet.jpeg',
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Semerkhet',
   ),
   Pharaoh(
     id: 'nynetjer',
     name: 'Nynetjer',
     era: 'IIe dynastie',
+    dynasty: 'IIe dynastie',
+    startYear: -2850,
     role: 'Roi de l’époque thinite',
     facts: [
       'Règne au début du IIIe millénaire av. J.-C.',
@@ -1084,6 +1250,8 @@ const pharaohsData = [
     id: 'khasekhemwy',
     name: 'Khâsekhemoui',
     era: 'IIe dynastie',
+    dynasty: 'IIe dynastie',
+    startYear: -2700,
     role: 'Roi de réunification',
     facts: [
       'Dernier roi de la IIe dynastie.',
@@ -1097,6 +1265,8 @@ const pharaohsData = [
     id: 'sahure',
     name: 'Sahourê',
     era: 'Ancien Empire',
+    dynasty: 'Ve dynastie',
+    startYear: -2487,
     role: 'Roi de la Ve dynastie',
     facts: [
       'Règne vers le XXVe siècle av. J.-C.',
@@ -1110,6 +1280,8 @@ const pharaohsData = [
     id: 'neferirkare',
     name: 'Néferirkarê Kakaï',
     era: 'Ancien Empire',
+    dynasty: 'Ve dynastie',
+    startYear: -2475,
     role: 'Roi de la Ve dynastie',
     facts: [
       'Règne vers le XXVe siècle av. J.-C.',
@@ -1123,6 +1295,8 @@ const pharaohsData = [
     id: 'amenemhat2',
     name: 'Amenemhat II',
     era: 'Moyen Empire',
+    dynasty: 'XIIe dynastie',
+    startYear: -1929,
     role: 'Roi de la XIIe dynastie',
     facts: [
       'Règne vers 1929-1895 av. J.-C.',
@@ -1136,6 +1310,8 @@ const pharaohsData = [
     id: 'senousret2',
     name: 'Sésostris II',
     era: 'Moyen Empire',
+    dynasty: 'XIIe dynastie',
+    startYear: -1897,
     role: 'Roi de la XIIe dynastie',
     facts: [
       'Règne vers 1897-1878 av. J.-C.',
@@ -1149,9 +1325,11 @@ const pharaohsData = [
     id: 'neferhotep1',
     name: 'Néferhotep Ier',
     era: 'Deuxième Période intermédiaire',
+    dynasty: 'XIIIe dynastie',
+    startYear: -1740,
     role: 'Roi de la XIIIe dynastie',
     facts: [
-      'Règne au XVIIe siècle av. J.-C.',
+      'Règne au XVIIIe siècle av. J.-C.',
       'Souverain marquant de la XIIIe dynastie.',
       'Montre la persistance d’un pouvoir royal malgré la fragmentation.',
     ],
@@ -1162,6 +1340,8 @@ const pharaohsData = [
     id: 'amenhotep2',
     name: 'Amenhotep II',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1427,
     role: 'Roi de la XVIIIe dynastie',
     facts: [
       'Règne vers 1427-1401 av. J.-C.',
@@ -1175,6 +1355,8 @@ const pharaohsData = [
     id: 'thoutmosis4',
     name: 'Thoutmôsis IV',
     era: 'Nouvel Empire',
+    dynasty: 'XVIIIe dynastie',
+    startYear: -1401,
     role: 'Roi de la XVIIIe dynastie',
     facts: [
       'Règne vers 1401-1391 av. J.-C.',
@@ -1188,6 +1370,8 @@ const pharaohsData = [
     id: 'psousennes2',
     name: 'Psousennès II',
     era: 'Troisième Période intermédiaire',
+    dynasty: 'XXIe dynastie',
+    startYear: -967,
     role: 'Dernier roi de la XXIe dynastie',
     facts: [
       'Règne vers 967-943 av. J.-C.',
@@ -1201,6 +1385,8 @@ const pharaohsData = [
     id: 'amyrtaeus',
     name: 'Amyrtée',
     era: 'Dynasties indépendantes tardives',
+    dynasty: 'XXVIIIe dynastie',
+    startYear: -404,
     role: 'Roi de la XXVIIIe dynastie',
     facts: [
       'Règne vers 404-398 av. J.-C.',
@@ -1211,25 +1397,14 @@ const pharaohsData = [
     imageSourceUrl: 'https://en.wikipedia.org/wiki/Amyrtaeus',
   ),
   Pharaoh(
-    id: 'nectanebo_family',
-    name: 'Takhos (Teos) et les Nectanébo',
-    era: 'Dynasties indépendantes tardives',
-    role: 'Rois de la XXXe dynastie',
-    facts: [
-      'Période de résistance à la pression perse.',
-      'Dernier grand cycle de souverains égyptiens autochtones.',
-      'Contexte militaire et diplomatique instable.',
-    ],
-    imagePath: 'assets/images/kemet_1.webp',
-    imageSourceUrl: 'https://en.wikipedia.org/wiki/Thirtieth_Dynasty_of_Egypt',
-  ),
-  Pharaoh(
     id: 'ptolemee4',
     name: 'Ptolémée IV Philopator',
     era: 'Époque ptolémaïque',
+    dynasty: 'Dynastie lagide',
+    startYear: -222,
     role: 'Roi lagide',
     facts: [
-      'Règne de 221 à 204 av. J.-C.',
+      'Règne de 222 à 204 av. J.-C.',
       'Période de tensions politiques internes.',
       'Règne charnière du déclin progressif lagide.',
     ],
