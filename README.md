@@ -1,16 +1,47 @@
-# kemet_explorer
+# Kemet Explorer
 
-A new Flutter project.
+Application Flutter, en français, pour découvrir l’Égypte antique.
 
-## Getting Started
+## Contenu
 
-This project is a starting point for a Flutter application.
+- **Mythologie et pharaons** : fiches illustrées, filtres par dynastie, favoris, lecture audio
+- **Monuments, découvertes, rites funéraires** et frises chronologiques
+- **Écritures et cartouches** : signes, noms royaux et translittération
+- **Quiz** avec meilleur score
+- **Chatbot** : réponses simples hors ligne, ou réponses d’OpenAI, Anthropic, Google ou Mistral avec votre propre clé API
 
-A few resources to get you started if this is your first Flutter project:
+## Lancer l’application
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Il faut [Flutter](https://docs.flutter.dev/get-started/install) et un appareil ou un émulateur.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
+
+Sur un téléphone Android, en version finale : `flutter run --release`.
+
+## Vérifier le code
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Chatbot
+
+Sans clé, le chatbot reste en mode « Local (hors ligne) ». Pour un fournisseur en ligne, ajoutez votre clé dans les réglages du chatbot : elle est gardée dans le stockage sécurisé de l’appareil. N’écrivez jamais une clé dans le code.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `lib/data` | Textes, dates, quiz et crédits des images |
+| `lib/screens` | Écrans |
+| `lib/services` | Chatbot, lecture audio, favoris, réglages |
+| `lib/widgets` | Éléments partagés |
+| `test` | Tests automatiques |
+
+## Images
+
+Les photos venant de Wikimedia Commons sont créditées dans `lib/data/image_credits.dart` et sous l’image dans l’application. L’origine des autres images reste à documenter.
