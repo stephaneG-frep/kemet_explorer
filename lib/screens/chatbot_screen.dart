@@ -28,12 +28,18 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
   final repository = ChatConfigRepository();
   final controller = TextEditingController();
   final scrollController = ScrollController();
-  final messages = <_ChatMessage>[
-    const _ChatMessage(
-      text:
-          'Bienvenue sur le guide Kemet. Pose une question, ou ouvre les réglages pour choisir un fournisseur.',
-    ),
-  ];
+  static const _welcome = _ChatMessage(
+    text:
+        'Bienvenue sur le guide Kemet. Pose une question, ou ouvre les réglages pour choisir un fournisseur.',
+  );
+
+  /// Dix échanges: assez pour suivre, sans alourdir chaque demande.
+  static const _maxTurns = 20;
+
+  final messages = <_ChatMessage>[_welcome];
+
+  /// Échanges réussis avec le fournisseur actuel, renvoyés à chaque question.
+  final history = <ChatTurn>[];
   ChatProvider provider = ChatProvider.local;
   Map<ChatProvider, ChatProviderConfig> configs = {};
   bool sending = false;
@@ -55,6 +61,15 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     });
   }
 
+  void _newConversation() {
+    setState(() {
+      history.clear();
+      messages
+        ..clear()
+        ..add(_welcome);
+    });
+  }
+
   void _openSettings() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -65,6 +80,8 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
           onSaved: (newProvider, newConfigs) {
             if (!mounted) return;
             setState(() {
+              // Un fournisseur ne reçoit pas ce qui a été dit à un autre.
+              if (newProvider != provider) history.clear();
               provider = newProvider;
               configs = newConfigs;
             });
@@ -86,13 +103,19 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
 
     _ChatMessage answer;
     try {
-      answer = _ChatMessage(
-        text: await service.reply(
-          provider: provider,
-          message: text,
-          config: configs[provider] ?? const ChatProviderConfig(),
-        ),
+      final reply = await service.reply(
+        provider: provider,
+        message: text,
+        config: configs[provider] ?? const ChatProviderConfig(),
+        history: List.of(history),
       );
+      answer = _ChatMessage(text: reply);
+      history
+        ..add(ChatTurn(text: text, isUser: true))
+        ..add(ChatTurn(text: reply, isUser: false));
+      if (history.length > _maxTurns) {
+        history.removeRange(0, history.length - _maxTurns);
+      }
     } on ChatbotException catch (e) {
       answer = _ChatMessage(text: e.message, isError: true);
     } catch (_) {
@@ -128,8 +151,13 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Chatbot • ${service.providerName(provider)}'),
+        title: Text('Chatbot • ${provider.label}'),
         actions: [
+          IconButton(
+            onPressed: sending || messages.length < 2 ? null : _newConversation,
+            tooltip: 'Nouvelle conversation',
+            icon: const Icon(Icons.add_comment_outlined),
+          ),
           IconButton(
             onPressed: loadingConfig || sending ? null : _openSettings,
             tooltip: 'Réglages du chatbot',

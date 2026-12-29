@@ -7,7 +7,6 @@ import 'local_storage_service.dart';
 class ChatConfigRepository {
   final _prefs = LocalStorageService();
   final _keys = ApiKeyStorage();
-  final _service = ChatbotService();
 
   /// Anciens modèles par défaut, enregistrés par les versions précédentes.
   static const _outdatedDefaults = {
@@ -26,7 +25,7 @@ class ChatConfigRepository {
       final map = saved[p.name];
       var model = map?['model'] ?? '';
       if (model.isEmpty || _outdatedDefaults.contains(model)) {
-        model = _service.defaultModel(p);
+        model = p.model;
       }
       final endpoint = map?['endpoint'] ?? '';
 
@@ -40,7 +39,7 @@ class ChatConfigRepository {
       configs[p] = ChatProviderConfig(
         apiKey: plainKey.isNotEmpty ? plainKey : await _keys.read(p.name),
         model: model,
-        endpoint: endpoint.isEmpty ? _service.defaultEndpoint(p) : endpoint,
+        endpoint: endpoint.isEmpty ? p.endpoint : endpoint,
       );
     }
     if (migrated) await _prefs.saveChatProviderConfigs(saved);

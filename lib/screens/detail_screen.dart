@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/image_credits.dart';
 import '../services/audio_narration_service.dart';
 import '../widgets/section_title.dart';
 import 'gallery_screen.dart';
@@ -92,6 +93,8 @@ class DetailScreen extends StatelessWidget {
                 child: _AssetImageWithFallback(imagePath: imagePath!),
               ),
             ),
+          if (imageCredits[imagePath] case final credit?)
+            _ImageCreditLine(credit: credit),
           const SizedBox(height: 14),
           if (globalGalleryImages.isNotEmpty)
             Align(
@@ -127,7 +130,7 @@ class DetailScreen extends StatelessWidget {
           const SizedBox(height: 10),
           _LearningCard(
             title: 'À retenir',
-            text: "$title est un repere cle pour comprendre l'Egypte antique.",
+            text: '$title est un repère clé pour comprendre l’Égypte antique.',
             icon: Icons.bookmark_added_outlined,
           ),
           if (extraLines.length > 1) ...[
@@ -152,6 +155,43 @@ class DetailScreen extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Auteur et licence de la photo; l'appui ouvre sa page d'origine.
+class _ImageCreditLine extends StatelessWidget {
+  const _ImageCreditLine({required this.credit});
+
+  final ImageCredit credit;
+
+  void _open(String url) =>
+      launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+  @override
+  Widget build(BuildContext context) {
+    final style = TextButton.styleFrom(
+      textStyle: Theme.of(context).textTheme.bodySmall,
+    );
+    return Wrap(
+      alignment: WrapAlignment.center,
+      children: [
+        TextButton(
+          style: style,
+          onPressed: () => _open(credit.pageUrl),
+          child: Text(
+            'Image: ${credit.author}, Wikimedia Commons (réduite)',
+            textAlign: TextAlign.center,
+          ),
+        ),
+        TextButton(
+          style: style,
+          onPressed: credit.licenseUrl == null
+              ? null
+              : () => _open(credit.licenseUrl!),
+          child: Text('Licence: ${credit.license}'),
+        ),
+      ],
     );
   }
 }

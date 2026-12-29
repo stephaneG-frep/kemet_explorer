@@ -30,19 +30,76 @@ void main() {
 
   tearDown(() => server.close(force: true));
 
-  Future<String> ask(ChatProvider provider, {String key = 'cle-test'}) =>
-      service.reply(
-        provider: provider,
-        message: 'Qui est Râ ?',
-        config: ChatProviderConfig(
-          apiKey: key,
-          endpoint: 'http://127.0.0.1:${server.port}/api',
-        ),
-      );
+  Future<String> ask(
+    ChatProvider provider, {
+    String key = 'cle-test',
+    String model = '',
+    List<ChatTurn> history = const [],
+  }) => service.reply(
+    provider: provider,
+    history: history,
+    message: 'Qui est Râ ?',
+    config: ChatProviderConfig(
+      apiKey: key,
+      model: model,
+      endpoint: 'http://127.0.0.1:${server.port}/api',
+    ),
+  );
 
   Matcher fails(String text) => throwsA(
     isA<ChatbotException>().having((e) => e.message, 'message', contains(text)),
   );
+
+  group('Mémoire de la conversation', () {
+    const history = [
+      ChatTurn(text: 'Bonjour', isUser: true),
+      ChatTurn(text: 'Bienvenue', isUser: false),
+    ];
+
+    for (final provider in [ChatProvider.openai, ChatProvider.anthropic]) {
+      test('$provider renvoie les échanges précédents', () async {
+        answer = {
+          'choices': [
+            {
+              'message': {'content': 'ok'},
+            },
+          ],
+          'content': [
+            {'type': 'text', 'text': 'ok'},
+          ],
+        };
+        await ask(provider, history: history);
+        final sent = (body['messages'] as List)
+            .where((m) => m['role'] != 'system')
+            .map((m) => '${m['role']}: ${m['content']}');
+        expect(sent, [
+          'user: Bonjour',
+          'assistant: Bienvenue',
+          'user: Qui est Râ ?',
+        ]);
+      });
+    }
+
+    test('Google renvoie les échanges précédents', () async {
+      answer = {
+        'candidates': [
+          {
+            'content': {
+              'parts': [
+                {'text': 'ok'},
+              ],
+            },
+          },
+        ],
+      };
+      await ask(ChatProvider.google, history: history);
+      expect((body['contents'] as List).map((c) => c['role']), [
+        'user',
+        'model',
+        'user',
+      ]);
+    });
+  });
 
   test('Anthropic: envoie la question et ignore la réflexion', () async {
     answer = {
@@ -83,7 +140,16 @@ void main() {
     expect(uri.toString(), isNot(contains('cle-test')));
   });
 
-  for (final provider in [ChatProvider.openai, ChatProvider.mistral]) {
+  for (final provider in [
+    ChatProvider.openai,
+    ChatProvider.mistral,
+    ChatProvider.deepseek,
+    ChatProvider.openrouter,
+    ChatProvider.groq,
+    ChatProvider.cohere,
+    ChatProvider.kimi,
+    ChatProvider.zai,
+  ]) {
     test('${provider.name}: lit la réponse', () async {
       answer = {
         'choices': [
@@ -94,8 +160,102 @@ void main() {
       };
       expect(await ask(provider), 'Le dieu soleil.');
       expect(headers.value('authorization'), 'Bearer cle-test');
+      expect(body['model'], provider.model);
     });
   }
+
+  group('Format Responses', () {
+    setUp(() {
+      answer = {
+        'output': [
+          {'type': 'search_results', 'results': <Object>[]},
+          {'type': 'reasoning', 'summary': <Object>[]},
+          {
+            'type': 'message',
+            'role': 'assistant',
+            'content': [
+              {'type': 'output_text', 'text': 'Le dieu soleil.'},
+            ],
+          },
+        ],
+      };
+    });
+    const history = [
+      ChatTurn(text: 'Bonjour', isUser: true),
+      ChatTurn(text: 'Bienvenue', isUser: false),
+    ];
+
+    test('Grok: consigne, mémoire, et rien de conservé en ligne', () async {
+      expect(await ask(ChatProvider.grok, history: history), 'Le dieu soleil.');
+      expect(headers.value('authorization'), 'Bearer cle-test');
+      expect(body['model'], 'grok-4.7');
+      expect(body['store'], isFalse);
+      expect((body['input'] as List).map((m) => m['role']), [
+        'system',
+        'user',
+        'assistant',
+        'user',
+      ]);
+    });
+
+    test('Perplexity: niveau prêt à l’emploi ou modèle choisi', () async {
+      expect(
+        await ask(ChatProvider.perplexity, history: history),
+        'Le dieu soleil.',
+      );
+      expect(body['effort'], 'fast');
+      expect(body, isNot(contains('model')));
+      expect(body['instructions'], contains('Égypte'));
+      expect((body['input'] as List).map((m) => m['role']), [
+        'user',
+        'assistant',
+        'user',
+      ]);
+
+      await ask(ChatProvider.perplexity, model: 'openai/gpt-6-luna');
+      expect(body['model'], 'openai/gpt-6-luna');
+      expect(body, isNot(contains('effort')));
+    });
+  });
+
+  test('Autre service: clé facultative, modèle obligatoire', () async {
+    answer = {
+      'choices': [
+        {
+          'message': {'content': 'ok'},
+        },
+      ],
+    };
+    expect(await ask(ChatProvider.custom, key: '', model: 'llama'), 'ok');
+    expect(headers.value('authorization'), isNull);
+    expect(body['model'], 'llama');
+    await expectLater(ask(ChatProvider.custom), fails('Indique le modèle'));
+  });
+
+  test('Grok: une clé refusée avec le code 400 est reconnue', () async {
+    status = 400;
+    answer = {
+      'code': 'invalid-argument',
+      'error': 'Incorrect API key provided: cle-test',
+    };
+    await expectLater(
+      ask(ChatProvider.grok),
+      throwsA(
+        isA<ChatbotException>()
+            .having((e) => e.message, 'message', contains('Clé API refusée'))
+            .having((e) => e.message, 'sans clé', isNot(contains('cle-test'))),
+      ),
+    );
+  });
+
+  test('Chaque fournisseur en ligne a des réglages par défaut sûrs', () {
+    for (final p in ChatProvider.values) {
+      if (p == ChatProvider.local || p == ChatProvider.custom) continue;
+      expect(p.model, isNotEmpty, reason: p.name);
+      expect(p.endpoint, startsWith('https://'), reason: p.name);
+      expect(p.keyUrl, startsWith('https://'), reason: p.name);
+    }
+  });
 
   test('Les erreurs du service sont expliquées', () async {
     answer = {

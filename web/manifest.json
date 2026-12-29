@@ -1,11 +1,11 @@
 {
-    "name": "kemet_explorer",
-    "short_name": "kemet_explorer",
+    "name": "Kemet Explorer",
+    "short_name": "Kemet",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Découvrir l’Égypte antique : dieux, pharaons, monuments, écritures et quiz.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

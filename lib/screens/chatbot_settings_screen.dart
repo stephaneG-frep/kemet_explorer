@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../services/chat_config_repository.dart';
 import '../services/chatbot_service.dart';
@@ -23,7 +24,6 @@ class ChatbotSettingsScreen extends StatefulWidget {
 }
 
 class _ChatbotSettingsScreenState extends State<ChatbotSettingsScreen> {
-  final service = ChatbotService();
   final apiKeyController = TextEditingController();
   final modelController = TextEditingController();
   final endpointController = TextEditingController();
@@ -52,8 +52,8 @@ class _ChatbotSettingsScreenState extends State<ChatbotSettingsScreen> {
     final endpoint = endpointController.text.trim();
     configs[provider] = ChatProviderConfig(
       apiKey: apiKeyController.text.trim(),
-      model: model.isEmpty ? service.defaultModel(provider) : model,
-      endpoint: endpoint.isEmpty ? service.defaultEndpoint(provider) : endpoint,
+      model: model.isEmpty ? provider.model : model,
+      endpoint: endpoint.isEmpty ? provider.endpoint : endpoint,
     );
   }
 
@@ -101,10 +101,7 @@ class _ChatbotSettingsScreenState extends State<ChatbotSettingsScreen> {
             ),
             items: [
               for (final p in ChatProvider.values)
-                DropdownMenuItem(
-                  value: p,
-                  child: Text(service.providerName(p)),
-                ),
+                DropdownMenuItem(value: p, child: Text(p.label)),
             ],
             onChanged: (value) {
               if (value == null) return;
@@ -122,6 +119,24 @@ class _ChatbotSettingsScreenState extends State<ChatbotSettingsScreen> {
               textAlign: TextAlign.center,
             )
           else ...[
+            if (provider == ChatProvider.custom)
+              const Text(
+                'Pour tout service au format « chat completions » d’OpenAI. '
+                'La clé est facultative si le service n’en demande pas.',
+              )
+            else
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => launchUrl(
+                    Uri.parse(provider.keyUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  label: const Text('Obtenir une clé API'),
+                ),
+              ),
+            gap,
             TextField(
               controller: apiKeyController,
               obscureText: !keyVisible,
@@ -146,9 +161,12 @@ class _ChatbotSettingsScreenState extends State<ChatbotSettingsScreen> {
             TextField(
               controller: modelController,
               autocorrect: false,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Modèle',
-                prefixIcon: Icon(Icons.memory_rounded),
+                helperText: provider == ChatProvider.perplexity
+                    ? 'fast, low, medium, high… ou le nom d’un modèle.'
+                    : null,
+                prefixIcon: const Icon(Icons.memory_rounded),
               ),
             ),
             gap,
@@ -156,9 +174,12 @@ class _ChatbotSettingsScreenState extends State<ChatbotSettingsScreen> {
               controller: endpointController,
               autocorrect: false,
               keyboardType: TextInputType.url,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Adresse (endpoint)',
-                prefixIcon: Icon(Icons.link_rounded),
+                hintText: provider == ChatProvider.custom
+                    ? 'https://…/v1/chat/completions'
+                    : null,
+                prefixIcon: const Icon(Icons.link_rounded),
               ),
             ),
           ],
